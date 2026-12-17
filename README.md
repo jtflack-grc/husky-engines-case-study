@@ -26,10 +26,6 @@ Start with the story, then follow the evidence. Decide what’s in scope, which 
 
 If you have permission to fork this repository, use your fork for your project. Keep your conclusions separate from the original exhibits so someone else can review the same evidence and come to their own conclusions.
 
-## [Projects by Ky Kyler](projects/README.md)
-
-[Baseline IT general controls (ITGCs)](projects/baseline-itgc/README.md) · **In progress**
-
 The original [case PDF](Husky-Engines-Case-File.pdf) is still available for reference. You don’t need to read it to work through the case.
 
 Case by **Ky Kyler**.

@@ -4,6 +4,10 @@
 
 You’ve just been brought in as the outside GRC team for an autonomous vehicle company. Husky Engines moves freight and medical shipments, serves government customers, and sells driving systems to fleets overseas. Its interim CEO wants to keep the business moving while answering questions from customers, suppliers, and prospective investors. What matters first? That’s for you to figure out.
 
+![A husky chews up a compliance plan as the team gathers beneath the Husky Engines logo.](assets/husky-engines-intro.webp)
+
+*Cover illustration. The whiteboard and binders set the scene; use the case exhibits to decide what applies.*
+
 ## Open the case
 
 | File | What you’ll find |

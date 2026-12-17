@@ -23,8 +23,6 @@ Here’s who you’ll meet at Husky Engines, what each person owns, and what the
 
 ## What staff told the engagement team
 
-These are staff statements, not verified conclusions. Compare them with the [records Husky supplied](../exhibits/internal-records.md).
-
 - **Priya:** “Every driving release gets two sign-offs and a track run. The fallback has been tested. I’m confident in it.”
 - **Tom:** “We locked down the corporate cloud accounts years ago. Multi-factor everywhere. The portal is a separate account with its own team, and it’s not mine.”
 - **Joanne:** “The policies are all in the folder. We review them every year. The portal team keeps its own binder. I’ve never opened it.”

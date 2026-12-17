@@ -2,7 +2,7 @@
 
 [Case home](../README.md) · [People](people.md) · [Customers and vendors](customers-and-vendors.md)
 
-This is a system inventory.
+This is Husky Engines’ main systems inventory.
 
 | System or process | Owner | What it holds or does |
 | --- | --- | --- |

@@ -2,13 +2,15 @@
 
 *A fictional GRC case for the GRC Engineering Club.*
 
+Not everything you’ll read applies to Husky Engines, and not every request from a stakeholder or contractor is a requirement. It’s up to you to decide what’s in scope and what isn’t, explain why, and choose how to respond.
+
 Husky Engines is a fictional autonomous vehicle company with operations around the world. Its vehicles haul freight and medical shipments, it serves government customers, and it sells driving systems to fleets overseas. Husky needs to know what it can stand behind without slowing down the business.
 
 **This is an advanced-level case study.**
 
 **You’ve just been employed by Empire State Assurance Agency to help Husky Engines figure out what it owes its customers, contractors, and other stakeholders, and close any gaps you find.** Interim CEO Marcus Hale wants to know what needs fixing first and how you’ll prove the fix works. You have room for one hire, about $150,000 for tools, and no pause in AI development while you work.
 
-Government contract terms and AI governance may be on the table. So might HIPAA, PIPEDA, CCPA, or POPIA. What puts each one in or out of scope? You are the judge. What does Husky Engines actually do? on what?what data it handles, and what has it agreed to do? You must find out. 
+Government contract terms and AI governance may be on the table. So might HIPAA, PIPEDA, CCPA, or POPIA. What does Husky Engines actually do, what data does it handle, and what has it agreed to do?
 
 **Think like an analyst, build like an engineer, and test like an auditor.** The CISO has his list of priorities, but a closer look at the systems you may find that fixing everything on the CISO’s list may still leave Husky Engines exposed. You decide what is most important. What would you flag, what would you fix first, and what evidence backs you up?
 

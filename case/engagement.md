@@ -8,9 +8,9 @@ You work for the **Empire State Assurance Agency**, Husky Engines’ outside com
 
 1. **A baseline.** What’s in scope, what’s out, and what needs attention first? Explain which requests create actual obligations and what you still need to verify.
 2. **Controls that work outside a document.** Pick the requirements and frameworks you can justify. Show how the controls would operate, what evidence they would produce, and how the company would keep them working after an audit.
-3. **A plan for one bad day.** For the full engagement, choose [The Hot Box](../exhibits/hot-box.md) or [The Regional Blackout](../exhibits/regional-blackout.md). How does Husky get through it? How does it investigate? What should it ask? Who is responsible? Write response and recovery steps a person on shift could follow.
+3. **A plan for one bad day: incident response and disaster recovery.** Marcus wants to know how Husky would handle [The Hot Box](../exhibits/hot-box.md) and [The Regional Blackout](../exhibits/regional-blackout.md). Investigate either scenario or take on both. Piece together what happened, decide who makes the call, and write response and recovery steps someone on shift could actually follow.
 
-This is a GRC engagement. You’re not being asked to redesign a truck or a network. Think about oversight, monitoring, evidence, and who makes the call when something goes wrong.
+Marcus gave you three leads. Follow one, combine a few, or take on all three. If the evidence points to something he didn’t ask about, follow that trail instead. Build your project around what you uncover and show why it matters to Husky Engines.
 
 ## What to hand in
 

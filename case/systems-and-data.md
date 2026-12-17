@@ -2,7 +2,7 @@
 
 [Case home](../README.md) · [People](people.md) · [Customers and vendors](customers-and-vendors.md)
 
-Use this inventory to follow a record across Husky’s teams, systems, and paper files. It shows where the same information may turn up in more than one place.
+This is a system inventory.
 
 | System or process | Owner | What it holds or does |
 | --- | --- | --- |

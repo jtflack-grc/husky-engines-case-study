@@ -9,7 +9,7 @@ This is what Husky pulled from its own systems and policy files for the engageme
 | Record | What it shows |
 | --- | --- |
 | November identity report | 1,412 accounts, 861 enrolled in MFA. Email and the customer portal require it. The Fleet Operations Platform and source repository use passwords only. |
-| AWS account summary | Portal account: all in-use regions have audit logging; storage encrypted by default. Main account: logging in 1 of 4 in-use regions, 9 of 31 buckets without default encryption, and 14 engineers making infrastructure changes directly in the console. |
+| AWS account summary | Portal account: all in-use regions have audit logging; storage encrypted by default. Main account: logging in 1 of 4 in-use regions, and 14 engineers making infrastructure changes directly in the console. Since January 5, 2023, Amazon S3 has encrypted new uploads by default. Nine of the main account’s 31 S3 buckets contain objects uploaded before that date. Husky hasn’t checked whether those older objects are encrypted or done any follow-up work to encrypt them if needed. |
 | Backup records | Portal: daily backups and quarterly restore tests. Fleet Operations Platform: weekly snapshots and no recorded restore test. |
 | Scan records | Portal: monthly scans sent to the VA. Main account: scans run when engineering requests them. |
 | Change records | Driving releases: two approvals. Firmware 4.2.1: one. Main-account infrastructure: no approval record. Portal changes: ticket and peer review. |

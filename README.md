@@ -34,6 +34,12 @@ The engagement lead or assurance architect establishes the conditions under whic
 
 The static reference application reads from a generated snapshot of the [canonical structured register](phase-zero/data/husky.json). It includes an evidence explorer, scope register, discovery requests and decision gates. Its data is checked for structural integrity, not presumed to establish operating effectiveness.
 
+## Play the assurance engagement
+
+**[Enter the Husky Engines simulation](https://jtflack-grc.github.io/husky-engines-case-study/sim/)** · [Simulation architecture and scenario authoring](docs/sim/README.md)
+
+Create a local practitioner identity, choose a professional background, investigate the 12 fictional encounters and defend your decisions. The simulation uses a separate, deterministic engine and a browser-local engagement database; no server or API key is required. Work blocks, hypothetical costs, resource commitments, stakeholder dialogue and the board interruption are simulation mechanics, not new source evidence. The canonical Phase Zero register remains read-only. A completed run exports an evidence-linked report and audit trail; no actual gate is released.
+
 ## Explore the worked engagement
 
 | Artifact | Purpose |
@@ -75,3 +81,4 @@ Husky Engines is the first application of the methodology, not a claim of owners
 The upstream source has no declared reuse license at the analysis revision. This repository does not relicense upstream materials. Original Phase Zero code is MIT-licensed; original analysis and documentation are CC BY 4.0, limited to our contribution. See [licensing boundaries](phase-zero/LICENSING.md).
 
 All scenario data and entities are fictional. No actual systems were accessed or tested. Safety and legal decisions remain with qualified authorities.
+

@@ -19,3 +19,8 @@ jobs:
       - run: python phase-zero/tools/validate.py
       - run: python -m unittest discover -s phase-zero/tests -v
       - run: python phase-zero/tools/build.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test phase-zero/tests/simulation.test.cjs
+

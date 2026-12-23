@@ -46,7 +46,7 @@ function intro(){
  const lead=el("div","intro-copy");
  add(lead,el("span","eyebrow","i on GRC / worked assurance engagement"),el("h1","intro-title","Phase Zero"),el("h2","intro-proposition","Evidence readiness precedes assurance."),el("p","intro-lede","In this fictional case, you work for Empire State Assurance Agency, the outside compliance team engaged by Husky Engines, an autonomous vehicle company. Interim CEO Marcus Hale wants to know what needs fixing first, which obligations apply, and how the company could prove that its controls work."));
  lead.append(el("p","intro-mandate","The assignment is broad. Our worked example begins one step earlier: establish the scope, reconcile the supplied evidence and determine which decisions can responsibly proceed."));
- const action=add(el("div","intro-actions"),link("Explore the engagement →","#overview","intro-primary"),link("Read the methodology","#method","intro-secondary"));
+ const action=add(el("div","intro-actions"),link("Explore the engagement →","#overview","intro-primary"),link("Play the engagement →","sim/","intro-secondary sim-launch"),link("Read the methodology","#method","intro-secondary"));
  lead.append(action,el("p","intro-note","An independent Phase Zero methodology by John Flack, applied to Ky Kyler’s Husky Engines case."));
  const console=el("aside","intro-console");
  add(console,el("span","eyebrow","THE FICTIONAL CLIENT"),el("h2","","Husky Engines"),el("p","","Based in Columbus, Ohio, Husky builds autonomous driving technology and has two distinct lines of business."));
@@ -90,7 +90,7 @@ function intro(){
  incidents.append(scenarioGrid);
  const bridge=el("section","brief-bridge");
  const bridgeCopy=add(el("div"),el("h2","","Where Phase Zero takes over"),el("p","","Stakeholder requests do not establish legal or contractual scope. Reported control performance does not prove effectiveness. Before promising a fix, we need to establish service and data boundaries, identify contradictory statements, specify the evidence required and record the approval criteria for subsequent work."));
- const next=add(el("div","brief-next"),el("span","eyebrow","THE WORKED EXAMPLE"),add(el("div","intro-counts"),...[[ "boundaries","Boundaries","#boundaries"],["requests","Requests","#requests"],["gates","Gates","#gates"]].map(([k,label,href])=>add(link("",href,"intro-count"),el("strong","",payload.counts[k]),el("span","",label)))),link("Explore the engagement →","#overview","intro-primary"));
+ const next=add(el("div","brief-next"),el("span","eyebrow","THE WORKED EXAMPLE"),add(el("div","intro-counts"),...[[ "boundaries","Boundaries","#boundaries"],["requests","Requests","#requests"],["gates","Gates","#gates"]].map(([k,label,href])=>add(link("",href,"intro-count"),el("strong","",payload.counts[k]),el("span","",label)))),link("Explore the engagement →","#overview","intro-primary"),link("Play the engagement →","sim/","intro-secondary sim-launch"));
  bridge.append(bridgeCopy,next);
  const bottom=el("section","intro-context");
  const caveat=add(el("div","intro-context-copy"),el("h3","","Scope of our work"),el("p","","This is a demonstration of engagement and evidence readiness, not a completed audit, a compliance certification or an operational safety determination. No real systems were accessed or tested; no gate has been approved and neither incident has a verified resolution."));
@@ -168,3 +168,4 @@ function render(){
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();main.focus();main.scrollIntoView({block:"start"});});
 window.addEventListener("hashchange",()=>{render();main.focus();window.scrollTo({top:0,behavior:"instant"});});render();
 }
+

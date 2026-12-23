@@ -2,7 +2,7 @@
 // Render static public case data using safe text nodes. No API, no storage, no user data collection.
 const payload=window.PHASE_ZERO;
 const main=document.querySelector("#main");
-const links={overview:"Overview",boundaries:"Assurance boundaries",evidence:"Evidence explorer",requests:"Discovery register",gates:"Decision gates",method:"Methodology"};
+const links={intro:"Start here",overview:"Overview",boundaries:"Assurance boundaries",evidence:"Evidence explorer",requests:"Discovery register",gates:"Decision gates",method:"Methodology"};
 const repo="https://github.com/jtflack-grc/husky-engines-case-study/blob/main/";
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
 function add(parent,...children){for(const x of children)parent.append(x);return parent;}
@@ -28,6 +28,33 @@ document.querySelector("#version").textContent="v"+model.meta.version;
 document.querySelector("#snapshot").textContent=model.meta.as_of;
 const kinds=["sources","claims","findings","boundaries","requests","gates"];
 const byId=new Map(kinds.flatMap(k=>model[k].map(r=>[r.id,{kind:k,r}])));
+function intro(){
+ const hero=el("section","intro-hero");
+ const lead=el("div","intro-copy");
+ add(lead,el("span","eyebrow","i on GRC / assurance engineering"),el("h1","intro-title","Phase Zero"),el("h2","intro-proposition","Evidence readiness precedes assurance."),el("p","intro-lede","Before assessing controls or recommending a fix, establish the boundaries of the engagement, what the evidence actually supports, and which decisions can credibly proceed."));
+ const action=el("div","intro-actions");
+ action.append(link("Explore the engagement →","#overview","intro-primary"),link("Read the methodology","#method","intro-secondary"));
+ lead.append(action,el("p","intro-note","An independent methodology and interactive worked example by John Flack. Built for practitioners who need to defend decisions, not just produce compliance artifacts."));
+ const console=el("aside","intro-console");
+ add(console,el("span","eyebrow","FIRST REFERENCE ENGAGEMENT"),el("h2","","Husky Engines"),el("p","","A fictional autonomous transport company faces safety, cloud, AI, logistics and supplier assurance questions. Its leadership asks an outside team to prioritize fixes with limited resources."));
+ const flow=el("div","intro-flow");
+ for(const [n,name,desc] of [["01","Establish the scope","Map systems, data and trust boundaries."],["02","Trace the evidence","Separate source records, assertions and unresolved findings."],["03","Decide what can proceed","Identify evidence requests and hold or escalate decisions."]]){
+   flow.append(add(el("div","intro-step"),el("span","step-num",n),add(el("div"),el("h3","",name),el("p","",desc))));
+ }
+ console.append(flow);
+ const counts=el("div","intro-counts");
+ for(const [k,label,route] of [["boundaries","Boundaries","#boundaries"],["requests","Requests","#requests"],["gates","Gates","#gates"]]){
+   const a=link("",route,"intro-count");a.append(el("strong","",payload.counts[k]),el("span","",label));counts.append(a);
+ }
+ console.append(counts);
+ hero.append(lead,console);
+ const bottom=el("section","intro-context");
+ const caveat=add(el("div","intro-context-copy"),el("h3","","What you're looking at"),el("p","","This is a decision-readiness explorer, not an audited company, a compliance score or a production system. The case records are incomplete by design; no real systems have been accessed or tested. The explorer follows the available evidence without inventing the missing architecture."));
+ const credit=add(el("div","intro-context-copy"),el("h3","","Original scenario"),el("p","","Husky Engines was created by Ky Kyler and shared through the GRC Engineering Club. Phase Zero is a separately authored companion, preserving the original case and extending its engagement-lead perspective."),link("Read the source case ↗","https://github.com/GRCEngClub/husky-engines-case-study"));
+ bottom.append(caveat,credit);
+ main.append(hero,bottom);
+}
+
 function overview(){
  main.append(heading("Engagement inception / reference implementation","Evidence readiness precedes assurance.","Establish what is known, what remains unresolved, and which decisions the available evidence can actually support."));
  main.append(notice("Husky Engines is fictional. All source observations are packet-level; no systems were accessed or tested and no gate is approved."));
@@ -84,11 +111,16 @@ function method(){
 }
 function render(){
  const [raw,id]=location.hash.slice(1).split("/");
- const view=Object.hasOwn(links,raw)?raw:"overview";
+ const view=Object.hasOwn(links,raw)?raw:"intro";
+ document.body.classList.toggle("intro-mode",view==="intro");
+ main.classList.remove("view-enter");
+ void main.offsetWidth;
+ main.classList.add("view-enter");
  main.replaceChildren();
  for(const a of document.querySelectorAll("#nav a")){if(a.dataset.view===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
  document.title="Phase Zero | "+links[view];
- if(view==="overview")overview();else if(view==="method")method();else browse(view,id);
+ if(view==="intro")intro();else if(view==="overview")overview();else if(view==="method")method();else browse(view,id);
 }
-window.addEventListener("hashchange",()=>{render();main.focus()});render();
+document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();main.focus();main.scrollIntoView({block:"start"});});
+window.addEventListener("hashchange",()=>{render();main.focus();window.scrollTo({top:0,behavior:"instant"});});render();
 }

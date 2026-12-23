@@ -30,7 +30,7 @@ The engagement lead or assurance architect establishes the conditions under whic
 
 ## Explore the interactive reference implementation
 
-**[Phase Zero GitHub Pages explorer](https://jtflack-grc.github.io/husky-engines-case-study/)** (requires Pages deployment) · [Generated decision report](phase-zero/DECISION-REPORT.md) · [Reproduce and validate](phase-zero/BUILD.md)
+**[Phase Zero GitHub Pages explorer](https://jtflack-grc.github.io/husky-engines-case-study/)** · [Generated decision report](phase-zero/DECISION-REPORT.md) · [Reproduce and validate](phase-zero/BUILD.md)
 
 The static reference application reads from a generated snapshot of the [canonical structured register](phase-zero/data/husky.json). It includes an evidence explorer, scope register, discovery requests and decision gates. Its data is checked for structural integrity, not presumed to establish operating effectiveness.
 

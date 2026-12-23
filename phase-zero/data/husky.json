@@ -1,0 +1,1173 @@
+{
+  "meta": {
+    "title": "Phase Zero",
+    "scenario": "Husky Engines",
+    "version": "1.1",
+    "baseline": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+    "as_of": "2026-12-23",
+    "author": "John Flack",
+    "attribution": "Original fictional case: Ky Kyler / GRC Engineering Club",
+    "notice": "Packet-level observations only. No actual systems accessed or tested; no gate approval recorded."
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "locator": "Story, two lines of business",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/case/story.md",
+      "classification": "N",
+      "observation": "140 trucks; approximately 60 European test cars; US freight operation and international driving-system sales",
+      "limitations": "Inventory and customer populations unverified; E04, E14",
+      "requests": [
+        "E04",
+        "E14"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S02",
+      "locator": "Engagement, constraints",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/case/engagement.md",
+      "classification": "N",
+      "observation": "One hire; about $150k in tools; continuing AI development",
+      "limitations": "Costed needs / actual budget approvals unknown",
+      "requests": [],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S03",
+      "locator": "Systems and data, inventory/records",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/case/systems-and-data.md",
+      "classification": "N",
+      "observation": "Main and portal accounts, named services and offline records",
+      "limitations": "No as-built service, identity or information-flow inventory; E01, E03, E10",
+      "requests": [
+        "E01",
+        "E03",
+        "E10"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S04",
+      "locator": "People, interviews",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/case/people.md",
+      "classification": "A",
+      "observation": "Security lead reports broad MFA; safety lead reports two approvals and tested fallback; portal lead reports meeting government requests",
+      "limitations": "Definitions, exception and scope reconciliation required; E02, E04, E05, E11",
+      "requests": [
+        "E02",
+        "E04",
+        "E05",
+        "E11"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S05",
+      "locator": "Exhibit B, identity row",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/internal-records.md",
+      "classification": "S",
+      "observation": "861 of 1,412 accounts enrolled in MFA; fleet and repository password-only according to summary",
+      "limitations": "Enrolled vs enforced, service vs human, timestamp and full identity population unknown; E02",
+      "requests": [
+        "E02"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S06",
+      "locator": "Exhibit B, AWS row",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/internal-records.md",
+      "classification": "S",
+      "observation": "Main account logging reported in one of four active regions; 14 engineers make direct console changes; legacy unencrypted objects reported in nine of 31 buckets",
+      "limitations": "Region/service/event types, object counts, content, configuration and access unknown; E01, E03",
+      "requests": [
+        "E01",
+        "E03"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S07",
+      "locator": "Exhibit B, backup and scan rows",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/internal-records.md",
+      "classification": "S",
+      "observation": "Portal daily backups and quarterly restore tests reported; fleet weekly snapshots and no recorded restore test; different scan cadences",
+      "limitations": "Recovery coverage, test success, qualifying evidence and scan scope unknown; E09, E11",
+      "requests": [
+        "E09",
+        "E11"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S08",
+      "locator": "Exhibit B, change and IR rows",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/internal-records.md",
+      "classification": "S",
+      "observation": "One firmware approval; main infrastructure changes lack approval records; company IR plan outdated and no recorded exercise",
+      "limitations": "Actual approvals, exceptions, controlled populations, current roster unknown; E08, E16",
+      "requests": [
+        "E08",
+        "E16"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S09",
+      "locator": "Exhibit B, training/AI/vendor rows",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/internal-records.md",
+      "classification": "S",
+      "observation": "Reported training completion, no AI inventory, engineering spreadsheets, reported 2023 AWS BAA only",
+      "limitations": "Training populations, AI usage/processing, contract scope and retention unknown; E12–E14",
+      "requests": [
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S10",
+      "locator": "Exhibit A",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/partner-requests.md",
+      "classification": "A",
+      "observation": "Investor, partner and bank requests; counsel notes jurisdictional variation",
+      "limitations": "Actual executed obligations, applicability and negotiation status unknown; E11, E14–E15",
+      "requests": [
+        "E11",
+        "E14",
+        "E15"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S11",
+      "locator": "Exhibit C, procedure/terms",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/fuelpoint.md",
+      "classification": "S",
+      "observation": "Installation code, tablet-based release and cards at register; limited quoted agreement terms",
+      "limitations": "Current implementation, access control, payment data and full terms unknown; E15",
+      "requests": [
+        "E15"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S12",
+      "locator": "Exhibit D, D1–D3 and closure",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/hot-box.md",
+      "classification": "S",
+      "observation": "Near-limit temperatures reported, loss of compute data, fallback braking request and modem reconnection; closure as isolated fault",
+      "limitations": "Log integrity, sensor accuracy, actual deceleration, causation and closure sufficiency unverified; E04–E05",
+      "requests": [
+        "E04",
+        "E05"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S13",
+      "locator": "Exhibit D, D4–D5",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/hot-box.md",
+      "classification": "S",
+      "observation": "Firmware 4.2.1 changed perception thermal limit; one approval; changed material in lot 24-17; reported in 38 trucks",
+      "limitations": "Affected unit overlap/configuration and impact not established; E04, E06",
+      "requests": [
+        "E04",
+        "E06"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S14",
+      "locator": "Exhibit D, D6–D8",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/hot-box.md",
+      "classification": "S",
+      "observation": "Track stop test at 35 mph; highway-speed test planned in summary; shared enclosure and rail via isolator; supplier terms excerpt",
+      "limitations": "Independence, coverage, test criteria, actual hazard and root cause unknown; E05–E06",
+      "requests": [
+        "E05",
+        "E06"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S15",
+      "locator": "Exhibit E, E1–E2",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/regional-blackout.md",
+      "classification": "S",
+      "observation": "Both SIMs issued by Liberty; service credit and exclusions reported",
+      "limitations": "Shared last-mile/upstream infrastructure and contract scope unknown; E07",
+      "requests": [
+        "E07"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S16",
+      "locator": "Exhibit E, E3",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/regional-blackout.md",
+      "classification": "S",
+      "observation": "62 confirmed, 21 unconfirmed, 57 not started in rollout record (140 total)",
+      "limitations": "Pending is not necessarily installed or failed; E08",
+      "requests": [
+        "E08"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    },
+    {
+      "id": "S17",
+      "locator": "Exhibit E, E4–E5",
+      "url": "https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/exhibits/regional-blackout.md",
+      "classification": "S",
+      "observation": "One local logger peak exceeds stated 8°C threshold; no alert during dashboard gap; loss procedure terse",
+      "limitations": "Excursion duration, specimen acceptance, local alerting and disposition unknown; E09–E10, E16",
+      "requests": [
+        "E09",
+        "E10",
+        "E16"
+      ],
+      "version": "d0229092d561dee82e7dd54b6bc8165b0b80e9c3",
+      "state": "current",
+      "superseded_by": null,
+      "acquired_at": null,
+      "procedure": null,
+      "scope": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "A01",
+      "statement": "S04 broad MFA vs. S05 enrollment and password-only systems",
+      "assessment": "Tension: same population and scope not established",
+      "state": "tension",
+      "sources": [
+        "S04",
+        "S05"
+      ],
+      "requests": [
+        "E02"
+      ],
+      "resolution": "E02: authoritative accounts, authentication policies/exceptions and sign-in proof",
+      "verification": null
+    },
+    {
+      "id": "A02",
+      "statement": "S04 two release approvals vs. S08/S13 one firmware approval",
+      "assessment": "Tension: driving software procedure may not cover supplier firmware",
+      "state": "tension",
+      "sources": [
+        "S04",
+        "S08",
+        "S13"
+      ],
+      "requests": [
+        "E04",
+        "E08"
+      ],
+      "resolution": "E04/E08: approved scope, firmware policy, release records and exception authority",
+      "verification": null
+    },
+    {
+      "id": "A03",
+      "statement": "S04 fallback tested vs. S14 planned highway-speed test",
+      "assessment": "Partial support for one track test; insufficient for general highway fallback effectiveness",
+      "state": "reported",
+      "sources": [
+        "S04",
+        "S14"
+      ],
+      "requests": [
+        "E05"
+      ],
+      "resolution": "E05: test protocols, coverage, acceptance and evidence",
+      "verification": null
+    },
+    {
+      "id": "A04",
+      "statement": "S04 government requirements met vs. S07 monthly scans and limited evidence",
+      "assessment": "A scan/report claim is not proof of all obligations",
+      "state": "reported",
+      "sources": [
+        "S04",
+        "S07"
+      ],
+      "requests": [
+        "E11"
+      ],
+      "resolution": "E11: agreement and assurance boundaries, findings and follow-up",
+      "verification": null
+    },
+    {
+      "id": "A05",
+      "statement": "S12 closure as isolated fault vs. S13–S14 shared dependencies and batch exposure",
+      "assessment": "Causation unresolved; safety review justified",
+      "state": "tension",
+      "sources": [
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "requests": [
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "resolution": "E04–E06: engineering evidence, affected-unit register and accepted closure",
+      "verification": null
+    },
+    {
+      "id": "A06",
+      "statement": "S15 dual SIM design vs. outage in Exhibit E",
+      "assessment": "Two SIMs do not alone establish independent carrier resilience",
+      "state": "tension",
+      "sources": [
+        "S15",
+        "S17"
+      ],
+      "requests": [
+        "E07"
+      ],
+      "resolution": "E07: failure-domain map and test evidence",
+      "verification": null
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "B01",
+      "name": "Vehicle compute, fallback, firmware",
+      "known": "Husky driving software; Merlion hardware and firmware",
+      "unknown": "Power/thermal isolation, sensing dependencies, safety authority, operational design domain, version/lot population",
+      "state": "provisional",
+      "requests": [
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "sources": [
+        "S03",
+        "S12",
+        "S13",
+        "S14"
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Fleet Operations / main AWS",
+      "known": "Telemetry ingestion, operations visibility; operators do not remotely drive",
+      "unknown": "Cloud resources, network/identity, local vehicle autonomy, messaging, deployment, backup dependencies",
+      "state": "provisional",
+      "requests": [
+        "E01",
+        "E02",
+        "E03",
+        "E07",
+        "E08",
+        "E09"
+      ],
+      "sources": [
+        "S03",
+        "S06",
+        "S07",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Government & healthcare portal / separate AWS account",
+      "known": "Order and delivery records, separate team",
+      "unknown": "Account organization, federation, role trust, data paths, logging, backup keys, third-party assessment coverage",
+      "state": "provisional",
+      "requests": [
+        "E01",
+        "E02",
+        "E03",
+        "E09",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "sources": [
+        "S03",
+        "S06",
+        "S07",
+        "S09"
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "AI training, model and release lifecycle",
+      "known": "Road recordings, labeling, maps, model training, fortnightly driving releases",
+      "unknown": "Data lineage/rights, supplier AI, registry, release artifacts, firmware/model dependencies, deployment and rollback",
+      "state": "provisional",
+      "requests": [
+        "E04",
+        "E08",
+        "E13"
+      ],
+      "sources": [
+        "S03",
+        "S08",
+        "S09",
+        "S13",
+        "S16"
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "Corporate IT and build pipeline",
+      "known": "Email, SSO, devices, repository, build",
+      "unknown": "Human/service identities, service principals, repository protections, artifact signing and production trust",
+      "state": "provisional",
+      "requests": [
+        "E02",
+        "E03",
+        "E08"
+      ],
+      "sources": [
+        "S03",
+        "S05",
+        "S08"
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "Shipping / paper / tablet / scan",
+      "known": "Patient-linked references, order and handover records, chain of custody, repatriation records",
+      "unknown": "Physical custody, identifiers/linkability, local storage, retention, portal/main-account paths, recipients",
+      "state": "provisional",
+      "requests": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "sources": [
+        "S03",
+        "S09",
+        "S17"
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "Driver/candidate data and cameras",
+      "known": "Roadwise operations and cab footage",
+      "unknown": "Employer/data roles, purpose, notice, geography, access, retention, automated screening and scores",
+      "state": "provisional",
+      "requests": [
+        "E10",
+        "E13",
+        "E14"
+      ],
+      "sources": [
+        "S03",
+        "S09"
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "Fuel cards and FuelPoint release",
+      "known": "Bank-issued cards, site register and manual procedure",
+      "unknown": "Card data flow, payment role, access and release authorization, agreement/attestation scope",
+      "state": "provisional",
+      "requests": [
+        "E14",
+        "E15"
+      ],
+      "sources": [
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "Carriers, suppliers and fleet customers",
+      "known": "Multiple providers across geographies; US SIMs share Liberty",
+      "unknown": "Actual upstream failure domains, incident notices, supplier access, outsourced responsibilities and commercial commitments",
+      "state": "provisional",
+      "requests": [
+        "E06",
+        "E07",
+        "E14"
+      ],
+      "sources": [
+        "S01",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "External tools and internal AI use",
+      "known": "Coding assistant and support chatbot",
+      "unknown": "Tenant/configuration, retention/training use, allowed data, approved users and controls",
+      "state": "provisional",
+      "requests": [
+        "E13"
+      ],
+      "sources": [
+        "S03",
+        "S09"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "observation": "Thermal/compute incident warrants renewed review; failure may be systemic rather than isolated",
+      "basis": "S12–S14, A05; reported event, root cause unknown",
+      "sources": [
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "claims": [
+        "A05"
+      ],
+      "action": "Preserve affected logs and components; qualified hazard review, affected inventory, approved investigation closure including contrary evidence",
+      "priority": "Immediate safety escalation",
+      "state": "preliminary"
+    },
+    {
+      "id": "F02",
+      "observation": "Fallback independence and highway behavior are not established",
+      "basis": "S12, S14, A03; documented shared dependencies; actual failure modes unknown",
+      "sources": [
+        "S12",
+        "S14"
+      ],
+      "claims": [
+        "A03"
+      ],
+      "action": "Safety engineering reviews enclosure/power/sensing dependencies and test coverage, including realistic approved scenarios; signed safety disposition",
+      "priority": "Immediate safety escalation",
+      "state": "preliminary"
+    },
+    {
+      "id": "F03",
+      "observation": "Firmware change approval and potential lot exposure require reconciliation",
+      "basis": "S08, S13; one approval and lot record reported",
+      "sources": [
+        "S08",
+        "S13"
+      ],
+      "claims": [],
+      "action": "Check policy coverage, approvals, signed release provenance, unit/version/lot match, safety-approved disposition",
+      "priority": "Immediate safety escalation",
+      "state": "preliminary"
+    },
+    {
+      "id": "F04",
+      "observation": "Common provider dependency exposed telemetry continuity; alternate SIM is not proof of independent service",
+      "basis": "S15; reported configuration and outage",
+      "sources": [
+        "S15",
+        "S17"
+      ],
+      "claims": [],
+      "action": "Map carrier and upstream failure domains; exercise approved loss-of-connectivity workflow; verify recovery/reconciliation",
+      "priority": "Near-term resilience",
+      "state": "preliminary"
+    },
+    {
+      "id": "F05",
+      "observation": "Unconfirmed rollout and cold-chain excursion need separate resolution",
+      "basis": "S16–S17; reported states and peak, unknown duration/disposition",
+      "sources": [
+        "S16",
+        "S17"
+      ],
+      "claims": [],
+      "action": "Reconcile device software state against authoritative platform records; route shipment excursion to qualified customer/quality owner; document disposition",
+      "priority": "Immediate operational triage",
+      "state": "preliminary"
+    },
+    {
+      "id": "F06",
+      "observation": "MFA and password-only flows present potential unauthorized access exposure",
+      "basis": "S05, A01; summary-level",
+      "sources": [
+        "S05"
+      ],
+      "claims": [
+        "A01"
+      ],
+      "action": "Enumerate identities, verify enforcement and exceptions; prioritize privileged and exposed flows under change control; demonstrate policy and representative sign-in evidence",
+      "priority": "Near-term security",
+      "state": "preliminary"
+    },
+    {
+      "id": "F07",
+      "observation": "Main cloud logging and legacy object encryption gaps warrant validation",
+      "basis": "S06; reported configuration and objects",
+      "sources": [
+        "S06"
+      ],
+      "claims": [],
+      "action": "Obtain inventories and policy targets; reconcile logging coverage, object-level encryption, classification and permissions; test approved remediation",
+      "priority": "Near-term security",
+      "state": "preliminary"
+    },
+    {
+      "id": "F08",
+      "observation": "Main cloud change and restoration assurances are incomplete",
+      "basis": "S07–S08; missing approval/restoration records",
+      "sources": [
+        "S07",
+        "S08"
+      ],
+      "claims": [],
+      "action": "Match changes to tickets/approvals; map critical dependencies and run authorized restore exercises with measured RTO/RPO results",
+      "priority": "Near-term resilience",
+      "state": "preliminary"
+    },
+    {
+      "id": "F09",
+      "observation": "Incident and AI governance evidence insufficient to support broad assurance claims",
+      "basis": "S08–S09",
+      "sources": [
+        "S08",
+        "S09"
+      ],
+      "claims": [],
+      "action": "Validate owner/contacts, exercises, model/tool inventory and approval/data flows; agree targeted control criteria",
+      "priority": "Discovery",
+      "state": "preliminary"
+    },
+    {
+      "id": "F10",
+      "observation": "Fuel-card/custody and third-party assurance boundaries unclear",
+      "basis": "S10–S11",
+      "sources": [
+        "S10",
+        "S11"
+      ],
+      "claims": [],
+      "action": "Identify payment roles, card data and custody/authorization evidence; reconcile full terms with actual processes",
+      "priority": "Discovery",
+      "state": "preliminary"
+    },
+    {
+      "id": "F11",
+      "observation": "Portal isolation and government/healthcare obligations not established",
+      "basis": "S03, S07, S09–S10, A04",
+      "sources": [
+        "S03",
+        "S07",
+        "S09",
+        "S10"
+      ],
+      "claims": [
+        "A04"
+      ],
+      "action": "Map trust/flow boundaries and contracts; determine scope with counsel and responsible assessor; test controls against agreed scope",
+      "priority": "Discovery",
+      "state": "preliminary"
+    }
+  ],
+  "requests": [
+    {
+      "id": "E01",
+      "owner": "Tom / Anil / cloud owners",
+      "target": "Day 3",
+      "request": "Two-account organization and resource inventory; account IDs (mask), regions, services, networks, endpoints, cross-account trust, shared services; owner-reviewed topology",
+      "acceptance": "Timestamped service/account/region coverage, resource inventory reconciliation, interfaces and exclusions; system boundary",
+      "gates": [
+        "G01",
+        "G04"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E02",
+      "owner": "IT / identity and repository owners / Anil",
+      "target": "Day 3",
+      "request": "Human/service identity population, federation, policies, roles, enforcement/exceptions, sign-in evidence",
+      "acceptance": "Account types/counts reconciled to 1,412 summary or explain delta; distinguish registration, required MFA and observed use",
+      "gates": [
+        "G01",
+        "G04"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E03",
+      "owner": "Cloud owners / Tom",
+      "target": "Day 5",
+      "request": "Audit log coverage by account/region/service/event type and destinations; S3 object inventory encryption status, keys/access classification and approved retention; recent change records",
+      "acceptance": "Reconcile regions/buckets/objects and protected sinks; separate current defaults from legacy objects; no confidential payloads",
+      "gates": [
+        "G01",
+        "G04"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E04",
+      "owner": "Marcus / Vehicle Engineering / Priya",
+      "target": "Immediate; first packet Day 2",
+      "request": "Vehicle inventory, compute/fallback versions, lot-to-serial mapping, firmware installation, approvals, regression suite scope, release exceptions",
+      "acceptance": "Reconcile 140 trucks and 38 lot units; identify affected combinations, authorization and missing histories; not proof of defect",
+      "gates": [
+        "G02",
+        "G05"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E05",
+      "owner": "Priya / Vehicle Engineering",
+      "target": "Immediate; first packet Day 2",
+      "request": "Safety case and approved operating design domain; architecture power/thermal/perception paths; full D1–D3 logs, actuator/speed/acceleration traces and fallback test protocols/results",
+      "acceptance": "Time-synchronized records and integrity; qualified review of actual response, shared dependencies and testing criteria; approved interim disposition and closure owner",
+      "gates": [
+        "G02"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E06",
+      "owner": "Mei-Lin / Merlion / engineering",
+      "target": "Day 2 request",
+      "request": "Full supplier agreement, hazard notices, firmware provenance, lot qualification, return investigation and root-cause/closure records",
+      "acceptance": "Trace supplier claims to validated hardware/release population and contract; missing reports explicitly logged",
+      "gates": [
+        "G02",
+        "G03",
+        "G05"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E07",
+      "owner": "Fleet Ops / Liberty and connectivity owner",
+      "target": "Day 3",
+      "request": "Connectivity diagram, local buffering/fallback, SIM/carrier and upstream failure domains, service terms, outage records",
+      "acceptance": "Named failure domains or documented uncertainty; loss-of-connectivity criteria and authenticated recovery test design",
+      "gates": [
+        "G05"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E08",
+      "owner": "Engineering / CI-CD / Fleet Ops / cloud owners",
+      "target": "Day 3",
+      "request": "Deployment and reconciliation records, desired/actual version logs, acknowledgements, signed artifacts, partial rollout/rollback controls, change policy + tickets",
+      "acceptance": "Explain each of 140 rollout states for E3; validate release/change populations and approval criteria across firmware/software/cloud",
+      "gates": [
+        "G02",
+        "G04",
+        "G05"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E09",
+      "owner": "Anil / Fleet Ops / service owners",
+      "target": "Day 5",
+      "request": "Service dependency map, BIA, proposed/approved RTO/RPO, backup destinations/dependencies, restore logs and exercises; cold-chain local and dashboard records",
+      "acceptance": "Owner-approved recovery needs; test results with actual timings and coverage; reconcile excursion duration, alerts and disposition as permitted",
+      "gates": [
+        "G05"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E10",
+      "owner": "Order Desk / portal / Fleet / People / privacy owner",
+      "target": "Day 5",
+      "request": "Field-level classification/flow register: collection, purposes, linkability, access, lineage, transfers, locations, recipients, copies, retention incl. paper/tablet/camera",
+      "acceptance": "Owner-validated diagram and data dictionary using minimized or masked examples; regional/entity and role scope documented",
+      "gates": [
+        "G01",
+        "G03"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E11",
+      "owner": "Anil / counsel / government contract owner",
+      "target": "Day 5",
+      "request": "Executed customer terms, information categories, specific obligations, assessment/authorization boundary, scan scope/results and remediation evidence",
+      "acceptance": "Clause-to-scope mapping; counsel/contract owner verifies interpretation; distinguish scan scope from authorization",
+      "gates": [
+        "G03",
+        "G04"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E12",
+      "owner": "Joanne / Anil / procurement / counsel",
+      "target": "Day 5",
+      "request": "Reported AWS BAA scope, customer terms and downstream vendors, data processing agreements, subprocessors",
+      "acceptance": "Signed versions, services and parties; reconcile each relevant flow and missing agreements without assuming applicability",
+      "gates": [
+        "G03"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E13",
+      "owner": "AI Engineering / People / IT / support / privacy",
+      "target": "Day 5",
+      "request": "Model, supplier AI and tool inventory; data lineage/rights, development/release criteria, deployment registry, tenant settings, screening use and policy",
+      "acceptance": "Map each use to owner, purpose, inputs/outputs, affected groups, lifecycle, approval and jurisdiction; identify gaps, not legal conclusions",
+      "gates": [
+        "G01",
+        "G03",
+        "G04"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E14",
+      "owner": "Mei-Lin / commercial / counsel / People",
+      "target": "Day 5",
+      "request": "Signed vendor/customer agreements, prospect requests, legal/entity/geography facts, actual deal acceptance criteria, subcontractors, assurance reports",
+      "acceptance": "Distinguish executed terms, prospective conditions, legal triggers and preferences; owner verifies scope and commercial status",
+      "gates": [
+        "G03",
+        "G06"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E15",
+      "owner": "Finance / FuelPoint / bank / procurement",
+      "target": "Day 5",
+      "request": "Card/payment flow, roles, storage, access/attendant authorization and release records; bank program terms and expected assurance",
+      "acceptance": "Confirm parties and payment scope, current process and full terms; decide which controls/attestations necessary",
+      "gates": [
+        "G03",
+        "G04"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E16",
+      "owner": "Joanne / Tom / Fleet / Anil",
+      "target": "Day 3",
+      "request": "Approved IR procedures, current contacts, incident command/notification matrix, exercise results, escalation and handover procedures",
+      "acceptance": "Verified contacts and ownership, scenario coverage, documented exercise/lessons; testable procedure for approved boundaries",
+      "gates": [
+        "G05"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    },
+    {
+      "id": "E17",
+      "owner": "Marcus / finance / team leads",
+      "target": "Day 10",
+      "request": "Staffing capacity, control ownership and workload, tool inventory, priced alternatives/TCO, service interruption/loss and insurance information if quantification requested",
+      "acceptance": "Actual budget/decision constraints, approved owner, measured need, assumptions and uncertainty; do not treat blanket insurance as guaranteed coverage",
+      "gates": [
+        "G06",
+        "G07"
+      ],
+      "state": "outstanding",
+      "evidence": [],
+      "acceptance_record": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "G00",
+      "decision": "Open discovery and urgent triage",
+      "owner": "Marcus; qualified safety/operational owners for their own decisions",
+      "criteria": "Packet observations S01–S17 justify requesting evidence and reviewing F01–F08. Sponsor approves channels, owners, safe access and authority.",
+      "disposition": "Recommend release of discovery; sponsor approval not evidenced",
+      "state": "held",
+      "recommendation": "recommend discovery",
+      "requests": [],
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "dependencies": [],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    },
+    {
+      "id": "G01",
+      "decision": "Approve service and data scope",
+      "owner": "System and data owners with engagement lead",
+      "criteria": "E01–E03, E10, E13: authoritative populations and interfaces mapped; data/trust/identity dependencies and exclusions owner-reviewed; unresolved dependencies recorded, limited scope where necessary",
+      "disposition": "Hold final boundary; provisional discovery scope only",
+      "state": "held",
+      "recommendation": "hold",
+      "requests": [
+        "E01",
+        "E02",
+        "E03",
+        "E10",
+        "E13"
+      ],
+      "sources": [],
+      "dependencies": [],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    },
+    {
+      "id": "G02",
+      "decision": "Accept safety investigation disposition or approve safety-critical change",
+      "owner": "Priya / qualified engineering and applicable authority",
+      "criteria": "E04–E06, E08: affected fleet population, causal investigation, hazard analysis, approved test criteria and results, interim/final operating disposition; assurance team does not certify vehicle safety",
+      "disposition": "Escalate now; hold final acceptance",
+      "state": "held",
+      "recommendation": "refer for safety review",
+      "requests": [
+        "E04",
+        "E05",
+        "E06",
+        "E08"
+      ],
+      "sources": [],
+      "dependencies": [],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    },
+    {
+      "id": "G03",
+      "decision": "Assert specific regulatory/contractual obligations",
+      "owner": "Counsel and contract/data owners",
+      "criteria": "E06, E10–E15 as applicable: binding terms, activities, data roles, jurisdictions, legal entities and interpretation; track prospective requirements separately",
+      "disposition": "Hold blanket compliance claims; request evidence",
+      "state": "held",
+      "recommendation": "hold",
+      "requests": [
+        "E06",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "sources": [],
+      "dependencies": [],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    },
+    {
+      "id": "G04",
+      "decision": "Design/execute control test and claim result",
+      "owner": "Relevant control owner and independent testing lead",
+      "criteria": "G01/G03 for relevant scope; E01–E03, E08, E11, E13/E15 as applicable: defined criteria/population/access, documented sampling or coverage; effectiveness requires independent test evidence in defined period",
+      "disposition": "Test design may proceed conditionally; operating-effectiveness claims held",
+      "state": "held",
+      "recommendation": "test design only",
+      "requests": [
+        "E01",
+        "E02",
+        "E03",
+        "E08",
+        "E11",
+        "E13",
+        "E15"
+      ],
+      "sources": [],
+      "dependencies": [
+        "G01",
+        "G03"
+      ],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    },
+    {
+      "id": "G05",
+      "decision": "Approve resilience/recovery/IR change or exercise",
+      "owner": "Fleet, service owners, safety and incident lead as applicable",
+      "criteria": "E04, E07–E09, E16: owner-approved scenario, dependencies, objectives, safe test plan, rollback/containment and measured results or documented limitations",
+      "disposition": "Plan and preserve evidence now; hold production change and recovery claims",
+      "state": "held",
+      "recommendation": "planning only",
+      "requests": [
+        "E04",
+        "E07",
+        "E08",
+        "E09",
+        "E16"
+      ],
+      "sources": [],
+      "dependencies": [],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    },
+    {
+      "id": "G06",
+      "decision": "Allocate one hire / commit tool spend",
+      "owner": "Marcus / finance",
+      "criteria": "E14, E17 plus relevant problem evidence: gap coverage, option comparison including existing capabilities, costs, operations and staffing; owner and acceptance test assigned",
+      "disposition": "Hold final procurement/hire recommendation",
+      "state": "held",
+      "recommendation": "hold",
+      "requests": [
+        "E14",
+        "E17"
+      ],
+      "sources": [],
+      "dependencies": [],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    },
+    {
+      "id": "G07",
+      "decision": "Publish quantified scenario loss estimate or residual risk",
+      "owner": "Risk owner / analyst / finance",
+      "criteria": "E17 plus scoped scenario and applicable gates: exposure, frequency/severity inputs, time horizon, uncertainty, assumptions, sensitivity and approval",
+      "disposition": "Hold decision-grade quantification; scenario identification only",
+      "state": "held",
+      "recommendation": "hold",
+      "requests": [
+        "E17"
+      ],
+      "sources": [],
+      "dependencies": [
+        "G01"
+      ],
+      "approval": null,
+      "conditions": null,
+      "scope": null
+    }
+  ]
+}

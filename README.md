@@ -2,7 +2,7 @@
 ### Evidence readiness precedes assurance.
 
 **An engagement inception and assurance-boundary methodology**  
-John Flack · [jtflack-grc](https://github.com/jtflack-grc) · v1.0
+John Flack · [jtflack-grc](https://github.com/jtflack-grc) · v1.1
 
 Phase Zero is a practitioner-oriented approach to the work that precedes control testing, compliance assessment, risk quantification, and remediation: establishing what is known, what remains unresolved, and which decisions the available evidence can actually support.
 
@@ -28,6 +28,12 @@ flowchart LR
 
 The engagement lead or assurance architect establishes the conditions under which the analyst, auditor, GRC engineer and security engineer can do their work credibly.
 
+## Explore the interactive reference implementation
+
+**[Phase Zero GitHub Pages explorer](https://jtflack-grc.github.io/husky-engines-case-study/)** (requires Pages deployment) · [Generated decision report](phase-zero/DECISION-REPORT.md) · [Reproduce and validate](phase-zero/BUILD.md)
+
+The static reference application reads from a generated snapshot of the [canonical structured register](phase-zero/data/husky.json). It includes an evidence explorer, scope register, discovery requests and decision gates. Its data is checked for structural integrity, not presumed to establish operating effectiveness.
+
 ## Explore the worked engagement
 
 | Artifact | Purpose |
@@ -44,7 +50,7 @@ The engagement lead or assurance architect establishes the conditions under whic
 
 ### What this is — and isn't
 
-- A documented methodology and traceable worked case, not a certified standard or an executable control-testing engine.
+- A documented methodology, machine-readable reference register and executable integrity checks, not a certified standard or an operational control-testing engine.
 - An initial discovery scope, not an independently verified production architecture or an audit opinion.
 - A way to preserve uncertainty without preventing proportionate safety, security or operational triage.
 - A potential intake layer for evidence-driven GRC engineering: no invented infrastructure, no fabricated evidence, no unsupported claims of operating effectiveness.
@@ -66,6 +72,6 @@ Husky Engines is the first application of the methodology, not a claim of owners
 **Original case:** [Ky Kyler](https://github.com/kkyler24), via [GRC Engineering Club](https://github.com/GRCEngClub/husky-engines-case-study).  
 **Phase Zero methodology and case application:** John Flack. Independent companion; no affiliation or endorsement implied.
 
-The upstream source has no declared reuse license at the analysis revision. This repository does not relicense upstream materials. A formal reuse license for the original Phase Zero contribution has not been selected.
+The upstream source has no declared reuse license at the analysis revision. This repository does not relicense upstream materials. Original Phase Zero code is MIT-licensed; original analysis and documentation are CC BY 4.0, limited to our contribution. See [licensing boundaries](phase-zero/LICENSING.md).
 
 All scenario data and entities are fictional. No actual systems were accessed or tested. Safety and legal decisions remain with qualified authorities.

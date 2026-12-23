@@ -1,7 +1,7 @@
 # Phase Zero | Establishing the Assurance Boundary
 
 **An engagement inception and evidence-readiness assessment**  
-Husky Engines • Version 1.0 • 2026-12-23  
+Husky Engines • Version 1.1 • 2026-12-23  
 John Flack / jtflack-grc
 
 > Evidence readiness precedes assurance.
@@ -25,6 +25,12 @@ The two AWS accounts are plausible administrative groupings, not demonstrated tr
 | [07 — Decision gates](07-decision-gates.md) | Criteria to release downstream work and residual restrictions |
 | [08 — Reusable worksheet](08-workbook.md) | Copy-ready register templates for another engagement |
 
+## Executable reference implementation
+
+[Canonical register](data/husky.json) · [JSON schema](schema/register.schema.json) · [Generated decision report](DECISION-REPORT.md) · [Build and test](BUILD.md) · [Static explorer](../docs/index.html)
+
+The validator checks integrity, references and recorded approval prerequisites. It cannot authenticate evidence or establish compliance. All baseline gates are held, including those for which limited planning or urgent triage is recommended.
+
 ## Reproducibility and boundaries
 
 Analysis baseline: [upstream commit d022909](https://github.com/GRCEngClub/husky-engines-case-study/tree/d0229092d561dee82e7dd54b6bc8165b0b80e9c3). Source references in this folder point to the original case files retained in this fork. Reconcile against the pinned revision before using later source changes.
@@ -34,6 +40,6 @@ Analysis baseline: [upstream commit d022909](https://github.com/GRCEngClub/husky
 * No actual Husky systems were accessed, sampled, scanned or tested. No architecture, data, control evidence or counts were fabricated.
 * Owners, schedules, procedures and decision criteria proposed here are recommendations, not supplied facts.
 * Neither regulatory applicability nor vehicle safety certification is determined by this work. Qualified counsel and safety engineering retain their respective decision authority.
-* The upstream case files and exhibits are unchanged; its original README is preserved verbatim in [README.upstream.md](../README.upstream.md). Our root README introduces Phase Zero. This contribution does not purport to license or relicense upstream content. No formal reuse license has been selected for this contribution.
+* The upstream case files and exhibits are unchanged; its original README is preserved verbatim in [README.upstream.md](../README.upstream.md). Our root README introduces Phase Zero. This contribution does not purport to license or relicense upstream content. Original Phase Zero code is MIT-licensed and original prose/analysis CC BY 4.0; see [Licensing](LICENSING.md).
 
 No external announcement or upstream pull request is implied.

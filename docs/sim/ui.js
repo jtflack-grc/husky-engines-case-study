@@ -61,7 +61,19 @@
   document.querySelector("#phase-home").addEventListener("click",returnHome);
   function setRun(next,message){run=next;status=message;write(run);render();}
   function initials(name){const parts=name.trim().split(/\s+/).filter(Boolean);return parts.length?parts.slice(0,2).map(x=>Array.from(x)[0]).join("").toUpperCase():"?";}
-  function avatar(player,style=""){const v=$("div","avatar "+player.avatar+" "+style,initials(player.name||""));v.setAttribute("aria-label","Practitioner avatar");return v;}
+  function roleMark(cls,roleId,monogram){
+    const v=add($("div",cls+" role-mark"),$("span","monogram",monogram));
+    v.dataset.roleIcon=roleId;return v;
+  }
+  function syncAvatar(v,player){
+    v.dataset.roleIcon=player.role;
+    v.querySelector(".monogram").textContent=initials(player.name||"");
+    v.classList.toggle("avatar-empty",!player.name?.trim());
+  }
+  function avatar(player,style=""){
+    const v=roleMark("avatar "+player.avatar+" "+style,player.role,"");
+    v.setAttribute("aria-label","Practitioner avatar");syncAvatar(v,player);return v;
+  }
   function idChip(id){return $("span","id",id);}
   function small(s){return $("p","muted small",s);}
   function pill(s,cls=""){return $("span","pill "+cls,s);}
@@ -96,15 +108,15 @@
       const input=$("input");input.type="text";input.id="player-name";input.required=true;input.maxLength=48;input.placeholder="e.g. Alex Morgan";input.value=draft.name;input.autocomplete="off";
       const nameLabel=$("label","form-label","Practitioner name");nameLabel.htmlFor=input.id;
       profile.append(preview,add($("div","name-control"),nameLabel,input));
-      input.addEventListener("input",()=>{draft.name=input.value;preview.textContent=initials(draft.name);});
+      input.addEventListener("input",()=>{draft.name=input.value;syncAvatar(preview,draft);});
       const palette=add($("div","palette"),$("span","form-label","Avatar accent"));
       const swatches=$("div","swatches");
-      for(const color of E.avatars){const b=button(accentLabels[color],()=>{draft.avatar=color;preview.className="avatar "+color+" large";for(const item of swatches.children)item.setAttribute("aria-pressed",String(item.dataset.accent===color));},"swatch "+color);b.dataset.accent=color;b.setAttribute("aria-pressed",String(color===draft.avatar));swatches.append(b);}
+      for(const color of E.avatars){const b=button(accentLabels[color],()=>{draft.avatar=color;preview.classList.remove(...E.avatars);preview.classList.add(color);for(const item of swatches.children)item.setAttribute("aria-pressed",String(item.dataset.accent===color));},"swatch "+color);b.dataset.accent=color;b.setAttribute("aria-pressed",String(color===draft.avatar));swatches.append(b);}
       palette.append(swatches);
       const roleBox=$("fieldset","role-list");roleBox.append($("legend","form-label","Professional background"));
       for(const r of P.roles){
-        const radio=$("input");radio.type="radio";radio.name="role";radio.value=r.id;radio.checked=r.id===draft.role;radio.addEventListener("change",()=>{draft.role=r.id;});
-        roleBox.append(add($("label","role-choice"),radio,add($("div","role-code"),$("span","",r.code)),add($("div"),$("strong","",r.name),$("small","",r.focus))));
+        const radio=$("input");radio.type="radio";radio.name="role";radio.value=r.id;radio.checked=r.id===draft.role;radio.addEventListener("change",()=>{draft.role=r.id;syncAvatar(preview,draft);});
+        roleBox.append(add($("label","role-choice"),radio,roleMark("role-code",r.id,r.code),add($("div"),$("strong","",r.name),$("small","",r.focus))));
       }
       const submit=$("button","btn primary full","Begin the engagement →");submit.type="submit";
       form.addEventListener("submit",event=>{event.preventDefault();try{run=E.newRun(P,draft);creating=false;view="board";active=null;status="Engagement opened. Start with Marcus’s mandate.";write(run);render();app.focus();}catch(e){form.prepend($("p","alert",e.message));}});

@@ -92,3 +92,17 @@ footer{background:rgba(3,10,6,.91)}
 
 .sim-launch{border-color:#8ae0a4;background:#122b1c}.sim-top-link{font-weight:700}.intro-actions{gap:9px}.intro-actions .intro-primary,.intro-actions .intro-secondary{padding-inline:14px}@media(max-width:590px){.top-right{flex-wrap:wrap;justify-content:flex-end}.top-right .sim-top-link{display:block;font-size:10px}.top-right a:not(.sim-top-link){display:none}.intro-actions .intro-primary,.intro-actions .intro-secondary{padding-inline:11px}}
 
+
+
+/* Two distinct experiences, visible where the portfolio visitor first lands. */
+.experience-choice{margin:22px 0 16px;max-width:680px}
+.experience-choice>h3{font-size:17px;letter-spacing:-.015em;margin:0 0 10px;color:#e9f3ec}
+.experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.experience-card{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;padding:16px;background:rgba(7,19,12,.96);border:1px solid #36513e;border-top:2px solid #53755b}
+.experience-card.game-choice{background:linear-gradient(145deg,rgba(18,47,28,.98),rgba(5,19,10,.98));border-color:#85e0a3;box-shadow:0 0 24px #52af6820}
+.experience-card h4{font-size:20px;line-height:1.18;margin:0;color:#f3f7f4;letter-spacing:-.03em}
+.experience-card p{font-size:13px;line-height:1.48;color:#c3d2c7;margin:0 0 6px}
+.experience-card a{font-size:14px;padding:8px 10px;min-height:40px;margin-top:auto;white-space:normal;text-align:center}
+.intro-note a{white-space:nowrap}
+@media(min-width:901px){.intro-mode main{padding-top:clamp(32px,4vw,55px)}.intro-title{font-size:clamp(58px,7vw,96px)}}
+@media(max-width:470px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:13px}.experience-choice{margin-top:16px}}

@@ -50,6 +50,15 @@
     });
   }
   function showSave(){const el=document.querySelector("#save-status");if(el)el.textContent=persistence;}
+  async function returnHome(event){
+    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    await writeQueue.catch(()=>{});
+    if(run&&(storage==="session"||persistence.startsWith("Save failed"))&&!confirm("Local saving is unavailable. Export your report first if you want to keep it. Return to the main page anyway?"))return;
+    window.location.assign("../#intro");
+  }
+  function homeLink(name="Return to main page",cls="btn secondary"){const link=a(name,"../#intro",cls);link.addEventListener("click",returnHome);return link;}
+  document.querySelector("#phase-home").addEventListener("click",returnHome);
   function setRun(next,message){run=next;status=message;write(run);render();}
   function initials(name){const parts=name.trim().split(/\s+/).filter(Boolean);return parts.length?parts.slice(0,2).map(x=>Array.from(x)[0]).join("").toUpperCase():"?";}
   function avatar(player,style=""){const v=$("div","avatar "+player.avatar+" "+style,initials(player.name||""));v.setAttribute("aria-label","Practitioner avatar");return v;}
@@ -64,11 +73,19 @@
   function clearSave(){if(!saved||!confirm("Delete this engagement from local browser storage? Export any reports you want to retain first."))return;run=null;creating=false;draft={name:"",role:"lead",avatar:"emerald"};status="";write(null);render();}
   function startScreen(){
     const wrap=$("div","start-grid");
-    const hero=add($("section","hero"),label("REFERENCE ENGAGEMENT / PLAYABLE MODE"),$("h1","","The Husky Engagement"),$("h2","","Assurance is a decision, not a score."),$("p","hero-lede","You've joined the Empire State Assurance Agency. A fictional autonomous-vehicle company needs a defensible baseline without interrupting product development. The evidence is incomplete, the stakes are real within the scenario, and the board wants answers."));
-    const brief=add($("div","hero-brief"),$("h3","","Your first assignment"),$("p","","Interview the people who own the systems, review supplied case records, make decisions and defend your engagement. Prioritize urgent escalation without pretending the packet proves safety or compliance."));
+    const hero=add($("section","hero"),label("PLAYABLE GRC SIMULATION"),$("h1","","The Husky Engagement"),$("h2","","Assurance is a decision, not a score."),$("p","hero-lede","You've joined the Empire State Assurance Agency. Husky Engines needs a defensible baseline without interrupting product development. Evidence is incomplete, resources are limited, and the board wants answers."));
+    const brief=add($("section","hero-brief play-guide"),$("h3","","How to play"),$("p","guide-lede","This is a decision-driven GRC game, not a quiz. You decide what to investigate and what to defer."));
+    const steps=$("ol","guide-steps");
+    for(const [title,desc] of [
+      ["Create a practitioner","Pick one of five specialties. Its related evidence reviews cost no work blocks."],
+      ["Investigate the work board","Start with Marcus, then choose unlocked encounters. Review case records and their limitations."],
+      ["Make and record decisions","Choose a response, record your reasoning and manage the limited work blocks, allowance and hire slot."],
+      ["Debrief your engagement","Finish whenever your work is defensible. Review escalations, gaps and outstanding requests; export your report."]
+    ])steps.append(add($("li"),$("strong","",title),$("span","",desc)));
+    brief.append(steps,$("p","guide-principle","Success means defensible decisions, not closing every gate or reaching a perfect score."));
     const constraints=$("div","hero-stats");
     for(const [v,l] of [[String(P.limits.blocks),"Work blocks"],[money(P.limits.budget),"Simulated allowance"],[String(P.limits.hires),"Hire slot"]])constraints.append(add($("div"),$("strong","",v),$("span","",l)));
-    hero.append(brief,constraints,small("One work block is an abstract unit of effort, not a real clock. The original case remains unchanged; dialogue, costs and board interruptions are invented for the simulation."),a("Read the full case briefing ↗","../#intro","textlink"));
+    hero.append(brief,constraints,small("One work block is an abstract unit of effort, not a real clock. The original case remains unchanged; dialogue, costs and board interruptions are invented for the simulation."),homeLink("← Return to Phase Zero main page","textlink"));
     const panel=card("character");
     if(saved&&!creating){
       panel.append(label("LOCAL ENGAGEMENT"),$("h2","","Resume your engagement"),add($("div","profile-big"),avatar(saved.player,"large"),add($("div"),$("h3","",saved.player.name),$("p","muted",role(saved.player.role).name))),small(saved.finished?"Completed engagement — open the debrief or replay.":E.done(saved).length+" encounters recorded · "+E.remaining(P,saved).blocks+" work blocks remaining"),button(saved.finished?"View completed report →":"Resume engagement →",()=>{run=saved;view=run.finished?"debrief":"board";status="";render();},"btn primary full"),button("Create another character",newDraft,"btn full secondary"),small("Your local save is on this device only."),button("Clear local save",clearSave,"back erase-save"));
@@ -110,7 +127,7 @@
     for(const [id,name,count] of [["board","Work board",E.done(run).length+"/"+P.scenes.length],["evidence","Evidence locker",s.known.length],["requests","Evidence requests",s.requested.length],["log","Decision journal",s.all.length],["debrief","Debrief",null]]){
       const b=button("",()=>navigate(id),"nav-btn");b.setAttribute("aria-current",String(view===id||view==="scene"&&id==="board"));b.append($("span","",name));if(count!==null)b.append($("small","",count));nav.append(b);
     }
-    side.append(nav,add($("div","side-bottom"),add($("div","save-info"),$("span","save-dot"),add($("span","",persistence))),button("Exit to character screen",()=>{saved=run;run=null;status="";render();window.scrollTo(0,0);},"btn secondary full")));
+    side.append(nav,add($("div","side-bottom"),add($("div","save-info"),$("span","save-dot"),add($("span","",persistence))),button("Exit to character screen",()=>{saved=run;run=null;status="";render();window.scrollTo(0,0);},"btn secondary full"),homeLink("← Phase Zero main page","btn secondary full home-side")));
     side.querySelector(".save-info span:last-child").id="save-status";return side;
   }
   function board(){
@@ -200,6 +217,7 @@
   function debrief(){
     const s=E.summarize(P,run,R),div=$("div","view");
     div.append(header("DECISION REVIEW",run.finished?"Engagement report":"Prepare the debrief",run.finished?"Your local engagement is complete. Export the report or review the evidence trail.":"Review the state of your engagement. You may finish before all encounters are investigated; document what remains uncertain."));
+    if(run.finished)div.append(add($("div","report-exit"),add($("div"),$("strong","","Engagement complete"),small("Your completed report can be reopened from the game on this browser if local saving is available.")),homeLink("Return to main page →","btn primary")));
     const verdict=add(card("debrief-hero"),$("h2","","Evidence readiness, not a grade"),$("p","","A strong engagement may leave every assurance gate held. This review evaluates your recorded basis, escalation and restraint, not a certification or numerical compliance score."));
     const metrics=$("div","debrief-metrics");
     for(const [v,l] of [[s.supported+" / "+s.decisions.length,"Latest decisions with specified reviewed basis"],[s.critical.filter(x=>x.done).length+" / "+s.critical.length,"Urgent escalation topics addressed"],[s.requested.length,"Evidence requests outstanding"],[s.flags.length,"Current shortcut flags"]])metrics.append(add($("div"),$("strong","",v),$("span","",l)));
@@ -217,7 +235,7 @@
     const actions=add(card("report-actions"),$("h2","","Your engagement deliverable"),$("p","muted","Export an evidence-linked Markdown report or portable JSON audit trail. Exports contain your chosen local character name and rationale."));
     if(!run.finished)actions.append(button("Finish engagement",()=>{if(!E.done(run).length){status="Record a decision before completing the engagement.";render();return;}if(confirm("Finish this local engagement? Its journal becomes read-only; any unresolved work stays in the report.")){setRun(E.finish(P,run),"Engagement completed. Your report is ready.");}},"btn primary",!E.done(run).length));
     actions.append(add($("div","report-buttons"),button("Export Markdown",()=>download("husky-engagement-report.md",E.report(P,run,R),"text/markdown"),"btn secondary"),button("Export JSON audit trail",()=>download("husky-engagement-run.json",JSON.stringify({notice:"Simulation only; original register unchanged",run,review:s},null,2),"application/json"),"btn secondary")));
-    if(run.finished)actions.append(button("New engagement",()=>{saved=run;run=null;status="";view="board";creating=true;draft={name:"",role:"lead",avatar:"emerald"};render();window.scrollTo(0,0);},"btn secondary"));div.append(actions);return div;
+    if(run.finished)actions.append(add($("div","report-finish-actions"),homeLink("Return to Phase Zero main page →","btn primary"),button("New engagement",()=>{saved=run;run=null;status="";view="board";creating=true;draft={name:"",role:"lead",avatar:"emerald"};render();window.scrollTo(0,0);},"btn secondary")));div.append(actions);return div;
   }
   function render(){
     if(!run){app.replaceChildren(startScreen());document.title="The Husky Engagement | Phase Zero Simulation";return;}
@@ -229,3 +247,4 @@
   }
   init();
 })();
+

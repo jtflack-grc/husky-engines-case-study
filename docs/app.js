@@ -4,6 +4,19 @@ const payload=window.PHASE_ZERO;
 const main=document.querySelector("#main");
 const links={intro:"Start here",overview:"Overview",boundaries:"Assurance boundaries",evidence:"Evidence explorer",requests:"Discovery register",gates:"Decision gates",method:"Methodology"};
 const repo="https://github.com/jtflack-grc/husky-engines-case-study/blob/main/";
+// Fictional roles from the analyzed case's people file; display context only.
+const people=[
+ ["Marcus Hale","Interim CEO / sponsor","Former engineering lead; accountable for the engagement and business priorities.","Marcus"],
+ ["Priya Raman","Head of safety","Owns safety review and can halt a driving-software release.","Priya"],
+ ["Joanne Bright","Compliance lead","Oversees a three-person team and company policies.","Joanne"],
+ ["Tom Lindqvist","Security lead","Leads six staff focused mainly on corporate IT and cloud; the portal is outside his team.","Tom"],
+ ["Anil Mehra","Cloud architect","Runs the separate government and healthcare portal with a four-person team.","Anil"],
+ ["Mei-Lin Zhao","Procurement lead","Signs most vendor contracts and coordinates supplier reviews.","Mei-Lin"],
+ ["Karl Brandt","Munich engineering lead","Runs the European engineering office and test-car garage.","Karl"],
+ ["Rhea Calloway","Founder (departed)","Formerly managed the Merlion supplier relationship; the board appointed Marcus after she left.","Rhea"]
+];
+const original="https://github.com/GRCEngClub/husky-engines-case-study/blob/d0229092d561dee82e7dd54b6bc8165b0b80e9c3/";
+function ownerContext(value){return typeof value==="string"?people.filter(p=>new RegExp("\\b"+p[3]+"\\b","i").test(value)):[];}
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
 function add(parent,...children){for(const x of children)parent.append(x);return parent;}
 function link(text,href,cls){const a=el("a",cls,text);a.href=href;if(href.startsWith("https://")){a.target="_blank";a.rel="noopener"}return a;}
@@ -12,7 +25,7 @@ function badge(text,kind="neutral"){return el("span","status "+kind,text)}
 function idLabel(id){return el("span","id",id)}
 function route(id){let k={S:"evidence",A:"evidence",F:"evidence",B:"boundaries",E:"requests",G:"gates"}[id[0]];return "#"+k+"/"+id}
 function chips(parent,ids){const box=el("div","chips");if(!ids.length)box.append(el("span","muted small","None recorded"));for(const id of ids)box.append(link(id,route(id),"chip"));parent.append(box);}
-function fields(parent, label, value){const box=add(el("div","field"),el("div","meta",label));if(Array.isArray(value))chips(box,value);else box.append(el("p","",value??"Not recorded"));parent.append(box);return box;}
+function fields(parent, label, value){const box=add(el("div","field"),el("div","meta",label));if(Array.isArray(value))chips(box,value);else box.append(el("p","",value??"Not recorded"));if(label==="Proposed owner"||label==="Proposed approver"){const matches=ownerContext(value);if(matches.length){const roles=el("div","owner-context");for(const [name,role] of matches)roles.append(el("span","",""+name+" · "+role));box.append(roles)}}parent.append(box);return box;}
 function section(title,href){const box=el("section","section");const head=add(el("div","sectionhead"),el("h2","",title));if(href)head.append(link("Explore ↗",href));box.append(head);return box}
 function stateLabel(r){return r.state.replaceAll("_"," ")}
 function rowline(id,title,sub,tag,kind){return add(el("div","rowline"),link(id,route(id),"id"),add(el("div"),link(title,route(id)),el("p","",sub)),badge(tag,kind))}
@@ -31,28 +44,59 @@ const byId=new Map(kinds.flatMap(k=>model[k].map(r=>[r.id,{kind:k,r}])));
 function intro(){
  const hero=el("section","intro-hero");
  const lead=el("div","intro-copy");
- add(lead,el("span","eyebrow","i on GRC / assurance engineering"),el("h1","intro-title","Phase Zero"),el("h2","intro-proposition","Evidence readiness precedes assurance."),el("p","intro-lede","Before assessing controls or recommending a fix, establish the boundaries of the engagement, what the evidence actually supports, and which decisions can credibly proceed."));
- const action=el("div","intro-actions");
- action.append(link("Explore the engagement →","#overview","intro-primary"),link("Read the methodology","#method","intro-secondary"));
- lead.append(action,el("p","intro-note","An independent methodology and interactive worked example by John Flack. Built for practitioners who need to defend decisions, not just produce compliance artifacts."));
+ add(lead,el("span","eyebrow","i on GRC / worked assurance engagement"),el("h1","intro-title","Phase Zero"),el("h2","intro-proposition","Evidence readiness precedes assurance."),el("p","intro-lede","In this fictional case, you work for Empire State Assurance Agency, the outside compliance team engaged by Husky Engines, an autonomous vehicle company. Interim CEO Marcus Hale wants to know what needs fixing first, which obligations apply, and how the company could prove that its controls work."));
+ lead.append(el("p","intro-mandate","The assignment is broad. Our worked example begins one step earlier: establish the scope, reconcile the supplied evidence and determine which decisions can responsibly proceed."));
+ const action=add(el("div","intro-actions"),link("Explore the engagement →","#overview","intro-primary"),link("Read the methodology","#method","intro-secondary"));
+ lead.append(action,el("p","intro-note","An independent Phase Zero methodology by John Flack, applied to Ky Kyler’s Husky Engines case."));
  const console=el("aside","intro-console");
- add(console,el("span","eyebrow","FIRST REFERENCE ENGAGEMENT"),el("h2","","Husky Engines"),el("p","","A fictional autonomous transport company faces safety, cloud, AI, logistics and supplier assurance questions. Its leadership asks an outside team to prioritize fixes with limited resources."));
- const flow=el("div","intro-flow");
- for(const [n,name,desc] of [["01","Establish the scope","Map systems, data and trust boundaries."],["02","Trace the evidence","Separate source records, assertions and unresolved findings."],["03","Decide what can proceed","Identify evidence requests and hold or escalate decisions."]]){
-   flow.append(add(el("div","intro-step"),el("span","step-num",n),add(el("div"),el("h3","",name),el("p","",desc))));
+ add(console,el("span","eyebrow","THE FICTIONAL CLIENT"),el("h2","","Husky Engines"),el("p","","Based in Columbus, Ohio, Husky builds autonomous driving technology and has two distinct lines of business."));
+ const business=el("div","intro-flow");
+ for(const [title,desc] of [["US freight operations","Driverless trucks carry commercial freight, hospital supplies, specimens and repatriated remains. Fleet operators monitor telemetry but do not drive the trucks."],["European driving systems","Husky sells its autonomous driving system for commercial fleet cars in Germany, France and the UK. Its safety and engineering teams handle vehicle approval." ]]){
+   business.append(add(el("div","brief-business"),el("h3","",title),el("p","",desc)));
  }
- console.append(flow);
  const counts=el("div","intro-counts");
- for(const [k,label,route] of [["boundaries","Boundaries","#boundaries"],["requests","Requests","#requests"],["gates","Gates","#gates"]]){
-   const a=link("",route,"intro-count");a.append(el("strong","",payload.counts[k]),el("span","",label));counts.append(a);
- }
- console.append(counts);
+ for(const [number,label] of [["~1,400","Employees"],["140","US trucks"],["~60","European test cars"]])counts.append(add(el("div","intro-count"),el("strong","",number),el("span","",label)));
+ console.append(business,counts,add(el("div","brief-source"),link("Source: company story ↗",original+"case/story.md")));
  hero.append(lead,console);
+ const mandate=el("section","brief-mandate");
+ add(mandate,add(el("div","brief-why"),el("h2","","Why this engagement exists"),el("p","","After founder Rhea Calloway’s departure, the board appointed Marcus, formerly VP of Engineering. Investors and prospective partners now want assurance, the fuel-card bank wants PCI compliance, and leadership needs a credible baseline without interrupting product development."),link("Original engagement brief ↗",original+"case/engagement.md")),add(el("div","brief-constraints"),el("h3","","The constraints"),add(el("div","constraint-grid"),add(el("div"),el("strong","","1"),el("span","","Additional hire")),add(el("div"),el("strong","","~$150K"),el("span","","Tool budget")),add(el("div"),el("strong","","No pause"),el("span","","AI development")))));
+ const context=el("section","brief-section");
+ context.append(add(el("header","brief-heading"),el("h2","","The operating environment"),el("p","","A starting inventory, not a verified architecture.")));
+ const contextGrid=el("div","brief-grid");
+ for(const [title,desc,record] of [
+ ["Main AWS account","Fleet Operations receives location, speed, temperature and fault telemetry; AI Engineering trains models using road recordings, labeled data and maps. Cab-camera footage also resides here.","B02"],
+ ["Separate AWS account","The government and healthcare portal handles orders, delivery records and medical shipments. Its segregation and obligations still need evidence.","B03"],
+ ["Vehicle and release chain","Vehicle Engineering owns the driving software; Merlion supplies compute hardware and firmware. Corporate IT, the source repository and build pipeline support software delivery.","B01"],
+ ["Beyond the cloud","Shipping documents move among paper, tablets, scans and the portal. Driver records, fuel cards, fuel-stop procedures, carriers and external AI tools add further scope questions.","B06"]
+ ]){
+   contextGrid.append(add(el("article","brief-card"),el("h3","",title),el("p","",desc),link("View provisional boundary ↗",route(record),"brief-card-link")));
+ }
+ context.append(contextGrid,add(el("div","brief-source"),link("Source: systems and data inventory ↗",original+"case/systems-and-data.md"),link("Vehicle and shipping terminology ↗",original+"case/terminology.md")));
+ const stakeholders=el("section","brief-section");
+ stakeholders.append(add(el("header","brief-heading"),el("h2","","Who you will encounter"),el("p","","These fictional case participants appear throughout the discovery requests and decision gates. Their roles provide context; their statements are not independently verified.")));
+ const directory=el("div","people-grid");
+ for(const [name,role,desc] of people)directory.append(add(el("article","person-card"),el("h3","",name),el("div","person-role",role),el("p","",desc)));
+ stakeholders.append(directory,add(el("p","brief-external"),el("strong","","External dependencies: "),document.createTextNode("Merlion (compute and firmware), Liberty Wireless (US cellular service), FuelPoint (fueling and vehicle checks), Patriot Commerce Bank (fuel cards), Roadwise (driver screening and training), Veterans Affairs and Northeast Health Partners (healthcare customers).")));
+ stakeholders.append(add(el("div","brief-source"),link("Source: people ↗",original+"case/people.md"),link("Customers and vendors ↗",original+"case/customers-and-vendors.md")));
+ const incidents=el("section","brief-section");
+ incidents.append(add(el("header","brief-heading"),el("h2","","Two worst-day scenarios"),el("p","","The case packet includes two events Marcus wants the company to be ready for. Both are starting points for investigation, not established root causes.")));
+ const scenarioGrid=el("div","scenario-grid");
+ for(const [name,label,desc,record,source] of [
+ ["The Hot Box","Vehicle safety / Exhibit D","During a closed-course validation drive, a truck’s main computer stopped reporting and the fallback brought it to a stop partly across the lane. The internal report treated it as an isolated hardware fault. Could the available evidence justify that conclusion or demonstrate safe fallback?", "F01","exhibits/hot-box.md"],
+ ["The Regional Blackout","Resilience / Exhibit E","A regional cellular outage interrupted fleet visibility during a software rollout. Two trucks carrying specimens were unreachable; a recovered temperature log showed an excursion. How can Husky establish service continuity, actual software state and shipment disposition?", "F04","exhibits/regional-blackout.md"]
+ ]){
+   scenarioGrid.append(add(el("article","scenario-card"),el("span","eyebrow",label),el("h3","",name),el("p","",desc),add(el("div","brief-source"),link("Read the exhibit ↗",original+source),link("Our initial finding →",route(record)))));
+ }
+ incidents.append(scenarioGrid);
+ const bridge=el("section","brief-bridge");
+ const bridgeCopy=add(el("div"),el("h2","","Where Phase Zero takes over"),el("p","","Stakeholder requests do not establish legal or contractual scope. Reported control performance does not prove effectiveness. Before promising a fix, we need to establish service and data boundaries, identify contradictory statements, specify the evidence required and record the approval criteria for subsequent work."));
+ const next=add(el("div","brief-next"),el("span","eyebrow","THE WORKED EXAMPLE"),add(el("div","intro-counts"),...[[ "boundaries","Boundaries","#boundaries"],["requests","Requests","#requests"],["gates","Gates","#gates"]].map(([k,label,href])=>add(link("",href,"intro-count"),el("strong","",payload.counts[k]),el("span","",label)))),link("Explore the engagement →","#overview","intro-primary"));
+ bridge.append(bridgeCopy,next);
  const bottom=el("section","intro-context");
- const caveat=add(el("div","intro-context-copy"),el("h3","","What you're looking at"),el("p","","This is a decision-readiness explorer, not an audited company, a compliance score or a production system. The case records are incomplete by design; no real systems have been accessed or tested. The explorer follows the available evidence without inventing the missing architecture."));
- const credit=add(el("div","intro-context-copy"),el("h3","","Original scenario"),el("p","","Husky Engines was created by Ky Kyler and shared through the GRC Engineering Club. Phase Zero is a separately authored companion, preserving the original case and extending its engagement-lead perspective."),link("Read the source case ↗","https://github.com/GRCEngClub/husky-engines-case-study"));
+ const caveat=add(el("div","intro-context-copy"),el("h3","","Scope of our work"),el("p","","This is a demonstration of engagement and evidence readiness, not a completed audit, a compliance certification or an operational safety determination. No real systems were accessed or tested; no gate has been approved and neither incident has a verified resolution."));
+ const credit=add(el("div","intro-context-copy"),el("h3","","Original scenario"),el("p","","Husky Engines was created by Ky Kyler and shared through the GRC Engineering Club. Phase Zero is a separately authored companion; the case, exhibits and fictional stakeholders are hers."),link("Read the complete source case ↗","https://github.com/GRCEngClub/husky-engines-case-study"));
  bottom.append(caveat,credit);
- main.append(hero,bottom);
+ main.append(hero,mandate,context,stakeholders,incidents,bridge,bottom);
 }
 
 function overview(){

@@ -40,3 +40,52 @@ footer{background:rgba(3,10,6,.91)}
 @media(max-width:590px){body{background-size:auto 760px;background-attachment:scroll}.brand-lockup{gap:10px}.portfolio-brand img{width:91px}.project-brand{padding-left:10px;font-size:12px}.project-brand small{font-size:7px;letter-spacing:.03em}.top-right{gap:6px}.top-right a{font-size:10px}.version{font-size:9px;padding:3px 5px}.intro-mode main{padding:34px 17px 24px}.intro-copy{padding-left:13px}.intro-title{font-size:55px;margin-bottom:17px}.intro-proposition{font-size:32px}.intro-hero{gap:17px}.intro-context-copy{padding:17px}.intro-console{box-shadow:7px 9px 0 rgba(2,8,5,.55);min-width:0}.intro-actions{gap:8px}.intro-primary,.intro-secondary{padding:10px 12px;font-size:14px}.intro-count{padding:9px 6px}}
 @media(max-width:360px){.project-brand small{display:none}.project-brand{font-size:11px}.top-right a{display:none}.portfolio-brand img{width:95px}.intro-title{font-size:50px}.intro-proposition{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.view-enter{animation:none}}
+
+/* Case-first briefing: original scenario, participants and incidents. */
+.intro-hero{align-items:start;margin-bottom:28px;gap:clamp(26px,4vw,55px)}
+.intro-title{font-size:clamp(58px,7.4vw,100px);margin-bottom:19px}
+.intro-lede{margin:20px 0 13px}
+.intro-mandate{color:#b7c9bc;font-size:15px;line-height:1.63;margin:0 0 22px;max-width:625px}
+.brief-business{border-top:1px solid var(--border);padding:12px 0}
+.brief-business h3{font-size:15px;margin-bottom:4px;color:var(--fg)}
+.brief-business p{font-size:14px;color:#b8c8bc;line-height:1.55}
+.intro-console .intro-flow{margin:14px 0 10px}
+.intro-count strong{font-size:clamp(18px,2vw,24px);letter-spacing:-.035em}
+.brief-source{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin-top:12px;font-size:12px}
+.brief-mandate{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:24px;background:rgba(4,15,9,.93);border:1px solid rgba(127,255,178,.26);border-left:2px solid var(--green)}
+.brief-why h2,.brief-constraints h3{margin-bottom:8px}
+.brief-why p{font-size:14px;color:#c5d2c8;line-height:1.65}
+.brief-why a{display:inline-block;font-size:12px;margin-top:8px}
+.brief-constraints{align-self:center;border-left:1px solid var(--border);padding-left:24px;min-width:0}
+.brief-constraints h3{color:#c2d0c4;font-size:14px}
+.constraint-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.constraint-grid strong{display:block;color:var(--green);font:700 clamp(19px,2.15vw,28px)/1.2 var(--mono);letter-spacing:-.05em}
+.constraint-grid span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.brief-section{margin-top:38px}
+.brief-heading{margin-bottom:15px}
+.brief-heading h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.035em;color:var(--fg)}
+.brief-heading p{font-size:14px;color:#b8c9be;margin-top:5px}
+.brief-grid,.people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.brief-card,.person-card{background:rgba(6,17,11,.92);border:1px solid var(--border);padding:16px;min-width:0;display:flex;flex-direction:column}
+.brief-card h3{margin-bottom:8px;font-size:16px}
+.brief-card p,.person-card p{font-size:13px;line-height:1.6;color:#bac8bd}
+.brief-card-link{font-size:12px;padding-top:14px;margin-top:auto}
+.person-card h3{font-size:16px}
+.person-role{font-size:12px;color:var(--green);line-height:1.4;margin:3px 0 7px}
+.brief-external{margin-top:14px;padding:12px 14px;background:rgba(4,14,8,.87);border-left:2px solid #537e60;font-size:13px;color:#bdcbbf}
+.brief-external strong{color:var(--fg)}
+.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scenario-card{padding:21px;background:rgba(6,17,11,.94);border:1px solid var(--border);border-top:2px solid #b39360;display:flex;flex-direction:column}
+.scenario-card .eyebrow{color:var(--amber)}
+.scenario-card h3{font-size:23px;margin:5px 0 8px;letter-spacing:-.02em}
+.scenario-card p{font-size:14px;color:#c5d1c8;line-height:1.65;margin-bottom:9px}
+.scenario-card .brief-source{margin-top:auto}
+.brief-bridge{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.65fr);gap:28px;padding:24px;border:1px solid #436c4d;background:rgba(8,22,13,.94);align-items:center}
+.brief-bridge h2{font-size:26px;letter-spacing:-.03em;margin-bottom:8px}
+.brief-bridge p{font-size:14px;line-height:1.65;color:#c5d2c8}
+.brief-next{display:grid;gap:10px}.brief-next .intro-primary{width:100%}
+.owner-context{display:grid;gap:4px;margin-top:8px;font-size:12px;color:var(--green)}
+@media(max-width:1050px){.brief-grid,.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.intro-hero{gap:26px}.intro-console{max-width:none}.brief-mandate{grid-template-columns:1fr;gap:16px}.brief-constraints{border-left:none;border-top:1px solid var(--border);padding:15px 0 0}.brief-bridge{grid-template-columns:1fr;gap:16px}.intro-count strong{font-size:24px}}
+@media(max-width:590px){.intro-title{font-size:clamp(46px,12vw,58px)}.intro-lede{font-size:16px}.intro-mandate{font-size:14px}.intro-hero{gap:20px}.brief-section{margin-top:28px}.brief-mandate,.brief-bridge{padding:17px}.brief-grid,.people-grid{gap:8px}.brief-card,.person-card{padding:12px}.brief-card h3,.person-card h3{font-size:15px}.scenario-grid{grid-template-columns:1fr}.scenario-card{padding:17px}.constraint-grid strong{font-size:21px}.intro-count strong{font-size:21px}.brief-bridge{margin-top:26px}.brief-source{gap:9px 13px}}
+@media(max-width:375px){.people-grid,.brief-grid{grid-template-columns:1fr}.constraint-grid strong{font-size:18px}.intro-count strong{font-size:19px}}

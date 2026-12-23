@@ -61,6 +61,7 @@
     if(saved&&!confirm("Start a new engagement? The existing local save will be replaced when the new character is created."))return;
     creating=true;draft={name:"",role:"lead",avatar:"emerald"};loadedError="";render();
   }
+  function clearSave(){if(!saved||!confirm("Delete this engagement from local browser storage? Export any reports you want to retain first."))return;run=null;creating=false;draft={name:"",role:"lead",avatar:"emerald"};status="";write(null);render();}
   function startScreen(){
     const wrap=$("div","start-grid");
     const hero=add($("section","hero"),label("REFERENCE ENGAGEMENT / PLAYABLE MODE"),$("h1","","The Husky Engagement"),$("h2","","Assurance is a decision, not a score."),$("p","hero-lede","You've joined the Empire State Assurance Agency. A fictional autonomous-vehicle company needs a defensible baseline without interrupting product development. The evidence is incomplete, the stakes are real within the scenario, and the board wants answers."));
@@ -70,7 +71,7 @@
     hero.append(brief,constraints,small("One work block is an abstract unit of effort, not a real clock. The original case remains unchanged; dialogue, costs and board interruptions are invented for the simulation."),a("Read the full case briefing ↗","../#intro","textlink"));
     const panel=card("character");
     if(saved&&!creating){
-      panel.append(label("LOCAL ENGAGEMENT"),$("h2","","Resume your engagement"),add($("div","profile-big"),avatar(saved.player,"large"),add($("div"),$("h3","",saved.player.name),$("p","muted",role(saved.player.role).name))),small(saved.finished?"Completed engagement — open the debrief or replay.":E.done(saved).length+" encounters recorded · "+E.remaining(P,saved).blocks+" work blocks remaining"),button(saved.finished?"View completed report →":"Resume engagement →",()=>{run=saved;view=run.finished?"debrief":"board";status="";render();},"btn primary full"),button("Create another character",newDraft,"btn full secondary"),small("Your local save is on this device only."));
+      panel.append(label("LOCAL ENGAGEMENT"),$("h2","","Resume your engagement"),add($("div","profile-big"),avatar(saved.player,"large"),add($("div"),$("h3","",saved.player.name),$("p","muted",role(saved.player.role).name))),small(saved.finished?"Completed engagement — open the debrief or replay.":E.done(saved).length+" encounters recorded · "+E.remaining(P,saved).blocks+" work blocks remaining"),button(saved.finished?"View completed report →":"Resume engagement →",()=>{run=saved;view=run.finished?"debrief":"board";status="";render();},"btn primary full"),button("Create another character",newDraft,"btn full secondary"),small("Your local save is on this device only."),button("Clear local save",clearSave,"back erase-save"));
     }else{
       panel.append(label("CREATE YOUR PRACTITIONER"),$("h2","","Choose your identity"));
       if(loadedError)panel.append($("p","alert","A prior save could not be loaded: "+loadedError));
@@ -93,7 +94,7 @@
       form.append(profile,palette,roleBox,small("Your background gives you free case-packet review in its specialty areas. All roles may investigate any available encounter."),submit);
       panel.append(form);if(saved)panel.append(button("Return to saved engagement",()=>{creating=false;render();},"btn secondary full"));
     }
-    panel.append(add($("p","save-info"),$("span","save-dot"),$("span","",""+persistence)));wrap.append(hero,panel);return wrap;
+    const saveLabel=$("span","",persistence);saveLabel.id="save-status";panel.append(add($("p","save-info"),$("span","save-dot"),saveLabel));wrap.append(hero,panel);return wrap;
   }
   function navigate(next,id=null){view=next;active=id;picked=null;rationale="";status="";render();window.scrollTo({top:0,behavior:"instant"});app.focus();}
   function resources(){
@@ -127,7 +128,7 @@
       const item=card("encounter"+cls+(!isAvailable?" locked":""));
       const top=add($("div","encounter-top"),label(sc.area),pill(last?"Recorded":!isAvailable?"Locked":sc.urgent?"Urgent":sc.event?"New event":"Available",last?"good":sc.urgent&&isAvailable?"warn":""));
       item.append(top,$("h2","",sc.title),$("p","person-line",sc.person+" · "+sc.position),$("p","",sc.intro));
-      if(!isAvailable){let why=sc.minBlocks&&E.spent(run)<sc.minBlocks?"Unlocks after "+sc.minBlocks+" work blocks.":sc.any?"Unlocks after "+sc.any.map(x=>scene(x).title).join(" or ")+".":"Complete "+sc.after.map(x=>scene(x).title).join(", ")+" first.";item.append(small(why));}
+      if(!isAvailable){let why=sc.minBlocks&&E.spent(run)<sc.minBlocks?"Unlocks after "+sc.minBlocks+" work blocks.":sc.any?"Unlocks after "+sc.any.map(x=>scene(x).title.replace(/[?!.]$/,"")).join(" or ")+".":"Complete "+sc.after.map(x=>scene(x).title).join(", ")+" first.";item.append(small(why));}
       else {if(!last&&role(run.player.role).specialties.includes(sc.id))item.append(pill("Specialty · free packet review","good"));item.append(button(last?"Review encounter →":"Enter conversation →",()=>navigate("scene",sc.id),"btn "+(sc.urgent&&!last?"priority":"secondary")+" full"));}
       grid.append(item);
     }
@@ -216,7 +217,7 @@
     const actions=add(card("report-actions"),$("h2","","Your engagement deliverable"),$("p","muted","Export an evidence-linked Markdown report or portable JSON audit trail. Exports contain your chosen local character name and rationale."));
     if(!run.finished)actions.append(button("Finish engagement",()=>{if(!E.done(run).length){status="Record a decision before completing the engagement.";render();return;}if(confirm("Finish this local engagement? Its journal becomes read-only; any unresolved work stays in the report.")){setRun(E.finish(P,run),"Engagement completed. Your report is ready.");}},"btn primary",!E.done(run).length));
     actions.append(add($("div","report-buttons"),button("Export Markdown",()=>download("husky-engagement-report.md",E.report(P,run,R),"text/markdown"),"btn secondary"),button("Export JSON audit trail",()=>download("husky-engagement-run.json",JSON.stringify({notice:"Simulation only; original register unchanged",run,review:s},null,2),"application/json"),"btn secondary")));
-    if(run.finished)actions.append(button("New engagement",()=>{saved=run;run=null;status="";view="board";render();window.scrollTo(0,0);},"btn secondary"));div.append(actions);return div;
+    if(run.finished)actions.append(button("New engagement",()=>{saved=run;run=null;status="";view="board";creating=true;draft={name:"",role:"lead",avatar:"emerald"};render();window.scrollTo(0,0);},"btn secondary"));div.append(actions);return div;
   }
   function render(){
     if(!run){app.replaceChildren(startScreen());document.title="The Husky Engagement | Phase Zero Simulation";return;}

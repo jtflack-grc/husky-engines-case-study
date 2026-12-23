@@ -26,7 +26,7 @@ No build step, API key, network service or external dependency is required. The 
 | `index.html` / `sim.css` | Static i on GRC frontend. |
 | `phase-zero/tests/simulation.test.cjs` | Node's built-in test runner tests referential integrity, unlocks, resource bounds, evidence-at-decision, corrections, save replay, and report safeguards. |
 
-The browser uses IndexedDB for the current engagement, falling back to localStorage if unavailable or to the current session if blocked. Persistence is on the device and origin only, not synced or authenticated. Export a Markdown report or JSON audit trail before clearing browser storage. A new engagement replaces the current local save only when the player starts the new character. The engine's replay function validates saved input actions and recomputes state; there is no JSON import UI in v1.
+The browser uses IndexedDB for the current engagement, falling back to localStorage if unavailable or to the current session if blocked. Persistence is on the device and origin only, not synced or authenticated. Export a Markdown report or JSON audit trail before clearing browser storage. A new engagement replaces the current local save only when the player starts the new character. The character screen also offers an explicit clear-local-save control. The engine's replay function validates saved input actions and recomputes state; there is no JSON import UI in v1.
 
 ## Scenario authoring
 

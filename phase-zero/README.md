@@ -6,7 +6,7 @@ John Flack / jtflack-grc
 
 > Evidence readiness precedes assurance.
 
-This is an independent companion to the [Husky Engines case study](../README.md), authored by **Ky Kyler** and shared through the GRC Engineering Club. It adds an engagement-lead / assurance-architect perspective to the existing analyst, auditor, GRC engineer and security engineer roles. The case's ambiguity is a useful teaching feature: this contribution turns incomplete knowledge into explicit discovery work, not a reason to abandon the exercise.
+This is an independent companion to the [Husky Engines case study](../README.upstream.md), authored by **Ky Kyler** and shared through the GRC Engineering Club. It adds an engagement-lead / assurance-architect perspective to the existing analyst, auditor, GRC engineer and security engineer roles. The case's ambiguity is a useful teaching feature: this contribution turns incomplete knowledge into explicit discovery work, not a reason to abandon the exercise.
 
 ## Engagement decision
 
@@ -34,6 +34,6 @@ Analysis baseline: [upstream commit d022909](https://github.com/GRCEngClub/husky
 * No actual Husky systems were accessed, sampled, scanned or tested. No architecture, data, control evidence or counts were fabricated.
 * Owners, schedules, procedures and decision criteria proposed here are recommendations, not supplied facts.
 * Neither regulatory applicability nor vehicle safety certification is determined by this work. Qualified counsel and safety engineering retain their respective decision authority.
-* The upstream case is unchanged. Original Phase Zero analysis resides solely in this directory; this contribution does not purport to license or relicense upstream content. No formal reuse license has been selected for this contribution.
+* The upstream case files and exhibits are unchanged; its original README is preserved verbatim in [README.upstream.md](../README.upstream.md). Our root README introduces Phase Zero. This contribution does not purport to license or relicense upstream content. No formal reuse license has been selected for this contribution.
 
 No external announcement or upstream pull request is implied.

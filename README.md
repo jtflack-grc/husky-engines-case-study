@@ -1,26 +1,71 @@
-# Husky Engines Case Study
-**Difficulty Level: Advanced.**
+# Phase Zero
+### Evidence readiness precedes assurance.
 
-Welcome to Husky Engines! Husky Engines is a fictional autonomous vehicle company with operations around the world. Its vehicles haul freight and medical shipments. The company serves government customers and sells driving systems to fleets overseas. Husky needs to know what it can stand behind without slowing down the business.
+**An engagement inception and assurance-boundary methodology**  
+John Flack · [jtflack-grc](https://github.com/jtflack-grc) · v1.0
 
-**You’ve just been hired by Empire State Assurance Agency to help Husky Engines figure out what it owes its customers, contractors, and other stakeholders, and close any gaps you find.** Interim CEO Marcus Hale wants to know what needs fixing first and how you’ll prove the fix works. You have room for one hire, about $150,000 for tools, and no pause in AI development while you work. Government contract terms and AI governance may be on the table. So might HIPAA, PIPEDA, CCPA, or POPIA. What does Husky Engines actually do? What data does it handle, and what has it agreed to do?
+Phase Zero is a practitioner-oriented approach to the work that precedes control testing, compliance assessment, risk quantification, and remediation: establishing what is known, what remains unresolved, and which decisions the available evidence can actually support.
 
-**Think like an analyst, build like an engineer, and test like an auditor.** The CISO has his list of priorities, but once you take a closer look at the systems, you may find that fixing everything on his list still leaves Husky Engines exposed. You decide what is most important. What would you flag, what would you fix first, and what evidence backs you up? Not everything you’ll read applies to Husky Engines, and not every request from a stakeholder or contractor is a requirement. It’s up to you to decide what’s in scope and what isn’t, explain why, and choose how to respond.
+The first worked application is **Husky Engines**, a fictional autonomous-vehicle business operating across cloud, AI, physical safety, healthcare logistics, government contracting and third-party supply chains. The original case was authored by Ky Kyler and shared through the GRC Engineering Club.
 
-This case is yours to explore, and you get to choose your role. Step in as an auditor and test whether Husky’s controls work. Take the GRC engineer route and turn a policy into an automated check. As an analyst, dig into the evidence and decide which risks need attention first. Or take the security engineer route and build a fix for a gap you uncover. What you investigate and what you deliver are up to you. Above all, have fun and help these guys out! There are lives at stake. Seriously, there are unmanned trucks on the highway carrying who knows what. What would you do if one of those trucks failed, or decided to have a mind of its own?
+## Why Phase Zero?
 
-![A husky chews up a compliance plan as the team gathers beneath the Husky Engines logo.](assets/husky-engines-intro.webp)
+A company can provide a system inventory without establishing its trust boundary. A management assertion can describe a control without demonstrating its operation. A stakeholder can request a report without establishing a binding obligation.
 
-## Open the case
+Phase Zero turns these gaps into explicit discovery, evidence requests, and decision criteria. It avoids both premature assurance claims and the opposite error of delaying urgent escalation until every unknown has been resolved.
 
-| File | What you’ll find |
+```mermaid
+flowchart LR
+  A[Decision mandate] --> B[Provisional scope]
+  B --> C[Source facts and assertions]
+  C --> D[Evidence sufficiency]
+  D --> E{Decision gate}
+  E -->|Sufficient| F[Bounded downstream work]
+  E -->|Insufficient| G[Targeted evidence request]
+  G --> C
+  C --> H[Urgent issue triage]
+```
+
+The engagement lead or assurance architect establishes the conditions under which the analyst, auditor, GRC engineer and security engineer can do their work credibly.
+
+## Explore the worked engagement
+
+| Artifact | Purpose |
 | --- | --- |
-| [The story](case/story.md) | Walk into Husky Engines and see how the business runs. |
-| [Your engagement](case/engagement.md) | What leadership is asking for and what you have to work with. |
-| [People](case/people.md) | Who owns what, and what staff told the engagement team. |
-| [Systems and data](case/systems-and-data.md) | The operating inventory: systems, owners, records, and data flows. |
-| [Customers and vendors](case/customers-and-vendors.md) | The organizations Husky works with and what each one does. |
-| [Terminology](case/terminology.md) | A quick reference for the fleet and shipping terms in the case. |
-| [Exhibits](exhibits/README.md) | The requests, internal records, contracts, and incident evidence. |
+| [Phase Zero overview](phase-zero/README.md) | Start here: engagement decision, limitations and source baseline |
+| [01 — Inception brief](phase-zero/01-inception.md) | Mandate, operating constraints, proposed mobilization and escalation |
+| [02 — Methodology](phase-zero/02-methodology.md) | Reusable claim states, evidence classes and sufficiency criteria |
+| [03 — Scope and boundaries](phase-zero/03-scope.md) | Ten provisional discovery boundaries and obligations screening |
+| [04 — Evidence register](phase-zero/04-evidence-register.md) | Seventeen source observations and six reconciliation tasks |
+| [05 — Preliminary findings](phase-zero/05-preliminary-findings.md) | Eleven bounded observations, triage and worked evidence challenges |
+| [06 — Evidence requests](phase-zero/06-evidence-requests.md) | Seventeen requests with proposed owners and acceptance criteria |
+| [07 — Decision gates](phase-zero/07-decision-gates.md) | Eight decision-specific release or hold criteria |
+| [08 — Reusable worksheet](phase-zero/08-workbook.md) | Templates and integrity checks for another engagement |
 
-Case by **Ky Kyler**.
+### What this is — and isn't
+
+- A documented methodology and traceable worked case, not a certified standard or an executable control-testing engine.
+- An initial discovery scope, not an independently verified production architecture or an audit opinion.
+- A way to preserve uncertainty without preventing proportionate safety, security or operational triage.
+- A potential intake layer for evidence-driven GRC engineering: no invented infrastructure, no fabricated evidence, no unsupported claims of operating effectiveness.
+
+## Original reference scenario
+
+Husky Engines is the first application of the methodology, not a claim of ownership over the underlying case. The original scenario, exhibits and artwork remain unchanged; the original landing page is preserved verbatim as [README.upstream.md](README.upstream.md). The analysis references [upstream revision d022909](https://github.com/GRCEngClub/husky-engines-case-study/tree/d0229092d561dee82e7dd54b6bc8165b0b80e9c3).
+
+| Original material | |
+| --- | --- |
+| [Story](case/story.md) | Business context |
+| [Engagement](case/engagement.md) | Customer's requested work |
+| [People](case/people.md) | Stakeholders and assertions |
+| [Systems and data](case/systems-and-data.md) | Initial operating inventory |
+| [Customers and vendors](case/customers-and-vendors.md) | Business relationships |
+| [Terminology](case/terminology.md) | Case vocabulary |
+| [Exhibits](exhibits/README.md) | Source records and worst-day scenarios |
+
+**Original case:** [Ky Kyler](https://github.com/kkyler24), via [GRC Engineering Club](https://github.com/GRCEngClub/husky-engines-case-study).  
+**Phase Zero methodology and case application:** John Flack. Independent companion; no affiliation or endorsement implied.
+
+The upstream source has no declared reuse license at the analysis revision. This repository does not relicense upstream materials. A formal reuse license for the original Phase Zero contribution has not been selected.
+
+All scenario data and entities are fictional. No actual systems were accessed or tested. Safety and legal decisions remain with qualified authorities.
